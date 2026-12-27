@@ -50,15 +50,20 @@
           <span class="badge-review">Artículo de revisión</span>
           <span class="badge-discipline">Biología del Desarrollo</span>
         </div>
-        <div class="doi-chip" title="Identificador de referencia presente en el manuscrito original">
-          <span>doi:10.1038/7453253385013</span>
-          <span class="doi-note">Edición digital académica</span>
+        <div class="doi-chip">
+          <span>https://doi.org/10.1038/7453253385013</span>
         </div>
       </div>
 
       <h1 class="article-title">
         Desarrollo embrionario de <em>Mus musculus</em>: de la gametogénesis a la gastrulación
       </h1>
+
+      <div class="dates-bar" style="border-top: none; padding-top: 0; margin-bottom: 1.15rem;">
+        <span>Recibido: 4 de octubre de 2026</span>
+        <span>Aceptado: 30 de diciembre de 2026</span>
+        <span>Publicado online: 7 de enero de 2027</span>
+      </div>
 
       <ul class="authors-list" aria-label="Autores">
         <li class="author-item">
@@ -75,7 +80,7 @@
         </li>
       </ul>
 
-      <div class="affiliations-box">
+      <div class="affiliations-box" style="margin-bottom: 0;">
         <ol class="affiliations-list">
           <li id="aff-1">MorenoLab. NeuroAD. Dpto. de Biología Celular, Genética y Fisiología. Facultad de Ciencias. Universidad de Málaga.</li>
           <li id="aff-2">D–04 Precision Allergy Translational Hub. IBIMA Plataforma BIONAND, Málaga.</li>
@@ -84,32 +89,8 @@
         </ol>
         <p class="equal-contrib">* Todos los autores indicados contribuyeron por igual a este trabajo.</p>
       </div>
-
-      <div class="dates-bar">
-        <span><strong>Recibido:</strong> 4 de octubre de 2026</span>
-        <span><strong>Aceptado:</strong> 30 de diciembre de 2026</span>
-        <span><strong>Publicado online:</strong> 7 de enero de 2027</span>
-      </div>
     </div>
   </section>
-
-  <!-- Interactive Developmental Timeline -->
-  <nav class="timeline-ribbon-wrap" aria-label="Cronología del desarrollo embrionario">
-    <div class="timeline-ribbon">
-      <span class="timeline-label">Etapas</span>
-      <a href="#gametogenesis" class="stage-pill" data-stage="gametogenesis">Gametogénesis <span class="stage-time">PGC → Gametos</span></a>
-      <span class="stage-arrow" aria-hidden="true">→</span>
-      <a href="#fecundacion" class="stage-pill" data-stage="fecundacion">Fecundación <span class="stage-time">E0.0</span></a>
-      <span class="stage-arrow" aria-hidden="true">→</span>
-      <a href="#segmentacion" class="stage-pill" data-stage="segmentacion">Segmentación <span class="stage-time">E0.5–E3.0</span></a>
-      <span class="stage-arrow" aria-hidden="true">→</span>
-      <a href="#blastulacion" class="stage-pill" data-stage="blastulacion">Blastulación <span class="stage-time">E3.25–E5.5</span></a>
-      <span class="stage-arrow" aria-hidden="true">→</span>
-      <a href="#gastrulacion" class="stage-pill" data-stage="gastrulacion">Gastrulación <span class="stage-time">E5.75–E8.0</span></a>
-      <span class="stage-arrow" aria-hidden="true">→</span>
-      <a href="#conclusion" class="stage-pill" data-stage="conclusion">Conclusión</a>
-    </div>
-  </nav>
 
   <!-- Main Content + Sidebar -->
   <div class="article-layout">
@@ -145,7 +126,7 @@
 
       <!-- Gametogénesis -->
       <section id="gametogenesis">
-        <h2>Gametogénesis <span class="section-stage">PGC · E7.5–Adulto</span></h2>
+        <h2>Gametogénesis</h2>
         <p>
           Los gametos masculinos y femeninos derivan de un linaje precursor común: las células germinales primordiales (PGC, del inglés <em>Primordial Germ Cell</em>) (Gilbert y Barresi, 2020). A diferencia de invertebrados o anfibios, donde la línea germinal queda predeterminada en el óvulo por determinantes citoplasmáticos maternos (<em>germ plasm</em>), en el ratón las PGC se especifican mediante un mecanismo inductivo: cualquier célula del epiblasto previo a la gastrulación conserva el potencial germinal, y es su posición y las señales químicas de los tejidos vecinos lo que induce su destino. Tras especificarse en la línea primitiva posterior, las PGC migran por el endodermo del intestino posterior entre los días embrionarios 7.5 y 9.5 (E7.5–E9.5) hacia las crestas genitales, donde se ensamblan con las células somáticas para formar los cordones sexuales entre E11.5 y E12.5 (Wylie y Anderson, 2002). Al constituirse en la gónada, los cordones sexuales adquieren dimorfismo sexual, de modo que es el microambiente gonadal el que instruye a las células germinales bipotenciales para diferenciarse en espermatogonias u ovogonias. Esta divergencia determina una diferencia temporal clave en el inicio de la meiosis, regulada por el ácido retinoico (AR) procedente del riñón embrionario adyacente y el factor STRA8, que actúa como interruptor de entrada meiótica. En el ovario fetal (XX), el AR y la señal WNT4 activan la expresión de <em>Stra8</em>, desencadenando la meiosis ya durante la vida embrionaria. Por el contrario, en el testículo fetal (XY), el factor FGF9 reprime a <em>Stra8</em> y la enzima CYP26B1 degrada el AR, bloqueando así la meiosis embrionaria y posponiendo su inicio hasta la pubertad (Gilbert y Barresi, 2020).
         </p>
@@ -169,7 +150,7 @@
 
       <!-- Fecundación -->
       <section id="fecundacion">
-        <h2>Fecundación <span class="section-stage">E0.0 · Ampolla oviductal</span></h2>
+        <h2>Fecundación</h2>
         <p>
           El ratón presenta fecundación interna, la cual ocurre en la ampolla del oviducto. Tras el apareamiento, los espermatozoides ascienden por el tracto femenino (Gilbert y Barresi, 2020) y experimentan la capacitación, un proceso de maduración que elimina los factores decapacitantes de su membrana, aumenta la permeabilidad al calcio y bicarbonato, y desencadena la hiperactivación flagelar (Siu <em>et al.</em>, 2021). Para alcanzar al ovocito, atraviesan primero la matriz del cúmulo oóforo mediante enzimas con actividad hialuronidasa (como PH–20; Myles y Primakoff, 1997) y posteriormente se enfrentan a la ZP. Aunque clásicamente se asumía que la reacción acrosómica ocurría únicamente al contactar con la glicoproteína ZP3 (Litscher y Wassarman, 1996), la observación en tiempo real ha demostrado que la mayoría de los espermatozoides con éxito fecundante ya han iniciado o completado la reacción acrosómica antes de tocar la ZP (Jin <em>et al.</em>, 2011; La Spina <em>et al.</em>, 2016), probablemente inducida por la progesterona en el oviducto y el cúmulo (Stival <em>et al.</em>, 2018). Así, los espermatozoides que ya han reaccionado se unen directamente a ZP2, mientras que los aún intactos se unen a ZP3, completan la exocitosis y transfieren su unión a ZP2 para labrar un canal mediante enzimas como la acrosina y MMP2 (Gilbert y Barresi, 2020; Wassarman y Litscher, 2018).
         </p>
@@ -464,7 +445,7 @@
 
       <!-- Segmentación -->
       <section id="segmentacion">
-        <h2>Segmentación <span class="section-stage">E0.5–E3.0 · 1 a 32 células</span></h2>
+        <h2>Segmentación</h2>
         <p>
           La segmentación en mamíferos, como <em>M. musculus</em>, es holoblástica y una de las más lentas del reino animal: las divisiones se suceden con un intervalo de unas 12 a 24 horas, y la primera tiene lugar aproximadamente un día después de la fecundación. Estas primeras divisiones ocurren durante el recorrido del embrión por el oviducto hacia el útero, confinado en la ZP y sin crecimiento neto, por lo que los blastómeros se reducen progresivamente de tamaño. Además de lenta, la segmentación es rotacional y asincrónica: en la segunda división, uno de los dos blastómeros se divide en plano meridional y el otro en plano ecuatorial, y no lo hacen a la vez. Por ello no se cumple la progresión 2<sup>n</sup> tras cada división, y pueden observarse estadios con un número impar de blastómeros (Gilbert y Barresi, 2020; <a href="#figura-2" class="cite-link">Fig. 2</a>).
         </p>
@@ -590,7 +571,7 @@
 
       <!-- Blastulación -->
       <section id="blastulacion">
-        <h2>Blastulación <span class="section-stage">E3.25–E5.5 · TS4–TS7</span></h2>
+        <h2>Blastulación</h2>
         <p>
           Tras la compactación y las divisiones asimétricas que originan la mórula tardía de 32 células (E3.0–E3.25), integrada por células externas polarizadas y células internas apolares, el embrión de <em>M. musculus</em> inicia la blastulación y se remodela progresivamente hasta conformar el cilindro embrionario previo a la gastrulación (Bedzhov <em>et al.</em>, 2014; Chowdhary y Hadjantonakis, 2022).
         </p>
@@ -630,7 +611,7 @@
 
       <!-- Gastrulación -->
       <section id="gastrulacion">
-        <h2>Gastrulación <span class="section-stage">E5.75–E8.0 · TS7–TS12</span></h2>
+        <h2>Gastrulación</h2>
         <p>
           La gastrulación constituye uno de los eventos más importantes del desarrollo embrionario. Tal es así que el embriólogo Lewis Wolpert defendía que la gastrulación es el momento más importante de nuestras vidas. Es durante este proceso que se establecerá el plan corporal basado en diferentes capas embrionarias: endodermo, ectodermo y mesodermo (el ectodermo procede de las células del epiblasto que no ingresan por la línea primitiva y quedan anteriores y laterales a ella). Además del desarrollo de las diferentes capas embrionarias tiene lugar el establecimiento de tres ejes corporales: eje AP, eje dorsoventral y eje izquierda–derecha (Gilbert y Barresi, 2020).
         </p>
@@ -640,7 +621,7 @@
           A diferencia del embrión humano, que es discoidal, el embrión de <em>M. musculus</em> es cilíndrico o con forma de copa, presentando en el interior el epiblasto (que dará lugar a todo el cuerpo del ratón) y por fuera lo envuelve el endodermo visceral; el ectodermo extraembrionario, fuente de BMP4, ocupa la región proximal. Debido a la simetría del embrión, se debe marcar donde se va a desarrollar la cabeza del organismo, para lo que el endodermo visceral anterior (AVE, del inglés <em>Anterior Visceral Endoderm</em>) migra hacia un lado de la copa, donde secreta inhibidores como LEFTY1 o CERBERUS 1, restringiendo la formación de la cabeza a este polo mediante la prevención de los efectos de WNT3A y NODAL (Gilbert y Barresi, 2020; Morriss-Kay y Srinivas, 2024). Se ha propuesto además que la restricción mecánica del útero sobre el embrión contribuye a la formación del AVE (Hiramatsu <em>et al.</em>, 2013). Así, el embrión tiene dos centros señalizadores: el AVE, más implicado en restringir la línea primitiva al polo posterior e inducir el polo cefálico anterior, y el nodo, responsable sobre todo de la inducción neural y del patrón AP (Gilbert y Barresi, 2020).
         </p>
 
-        <h3 id="linea-primitiva">Formación de la línea primitiva (E6.25–E6.5; TS9a–b)</h3>
+        <h3 id="linea-primitiva">Formación de la línea primitiva (E6.25–E6.5; TS9a-b)</h3>
         <p>
           Paralelamente tiene lugar la formación de la línea primitiva gracias a una serie de vías de señalización en la que destacan BMP4, WNT3, FGF y NODAL. La línea primitiva temprana aparece en la región posterior del epiblasto y está formada por una serie de células del epiblasto que sufren un proceso de ingresión mediante una transición epitelio–mesénquima (TEM) (se reprime la expresión de E–cadherina, permitiendo la pérdida de adhesión celular y la migración), dando lugar al mesodermo y endodermo definitivos. La línea aumenta progresivamente de longitud mediante la incorporación de nuevas células y la proliferación celular (Gilbert y Barresi, 2020). Durante los estadios de línea primitiva media y tardía (TS10a–b), esta continúa alargándose hasta alcanzar el extremo distal del embrión, donde se identifica el nodo. Desde este comienza a extenderse el mesodermo axial, precursor de la notocorda. Paralelamente, se desarrolla el mesodermo extraembrionario y se forma la cavidad exocelómica (Morriss-Kay y Srinivas, 2024). En el estadio TS10c (E7.0), la línea alcanza su longitud máxima, comienza a formarse la yema alantoidea y aparecen los primeros islotes sanguíneos. Posteriormente, se cierra el canal proamniótico, originando las cavidades amniótica y coriónica. A pesar de que la identidad de las capas embrionarias comienza a establecerse antes de este proceso (elongación de la línea primitiva), su diferenciación depende de señales inductivas que actúan durante y después de la migración.
         </p>
@@ -650,7 +631,7 @@
           El primer mesodermo que emerge del borde posterior de la línea temprana (TS9b) se inserta entre el ectodermo extraembrionario y el endodermo visceral e inicia el pliegue amniocorial. Según Pereira <em>et al.</em> (2011), un único pliegue amniocorial iniciado posteriormente origina amnios y corion; la descripción clásica de la fusión de un pliegue posterior grande y otro anterior más pequeño ya no se considera válida (Morriss-Kay y Srinivas, 2024).
         </p>
 
-        <h3 id="endodermo-definitivo">Formación del endodermo definitivo (E6.5–E7.5; TS9b–11a)</h3>
+        <h3 id="endodermo-definitivo">Formación del endodermo definitivo (E6.5–E7.5; TS9b-11a)</h3>
         <p>
           En lo que respecta al endodermo definitivo (precursor del tubo digestivo y órganos asociados), se forma al inicio, coincidiendo con el comienzo de la formación del mesodermo. Sus células experimentan una TEM en la línea primitiva y migran entre el epiblasto y el endodermo primitivo. Posteriormente, se incorporan a la capa superficial del endodermo en formación (Burtscher y Lickert, 2009). Durante la migración pueden identificarse por su morfología aplanada y por la expresión del marcador <em>Foxa2</em>, mientras que las células mesodérmicas presentan una morfología más redondeada y expresan <em>T</em> (Brachyury) (Burtscher y Lickert, 2009). Las células del endodermo definitivo se intercalan con las del endodermo primitivo, provocando su dispersión. Sin embargo, este último no es desplazado completamente, ya que algunas de las células permanecen en el embrión y contribuyen a la formación del intestino definitivo (Kwon <em>et al.</em>, 2008).
         </p>
@@ -689,12 +670,9 @@
 
       <!-- Referencias -->
       <section id="referencias">
-        <h2>Referencias <span class="section-stage">46 fuentes</span></h2>
-        <div class="references-header-bar">
-          <span style="font-family: var(--font-sans); font-size: 0.84rem; color: var(--text-muted);">
-            Haz clic en cualquier cita del texto para previsualizarla o saltar a su referencia.
-          </span>
-          <input type="search" id="refSearch" class="ref-search" placeholder="Filtrar referencias (autor, año, tema)..." aria-label="Filtrar referencias" />
+        <h2>Referencias</h2>
+        <div class="references-header-bar" style="justify-content: flex-end;">
+          <input type="search" id="refSearch" class="ref-search" placeholder="Filtrar referencias..." aria-label="Filtrar referencias" />
         </div>
 
         <ol class="references-list" id="referencesList">
@@ -768,27 +746,27 @@
             <li>
               <a class="toc-link" href="#blastulacion">Blastulación</a>
               <ul class="toc-sub">
-                <li><a class="toc-link" href="#primera-decision">Trofectodermo vs. MCI</a></li>
-                <li><a class="toc-link" href="#cavitacion">Cavitación y blastocele</a></li>
-                <li><a class="toc-link" href="#segunda-decision">Epiblasto vs. endodermo primitivo</a></li>
-                <li><a class="toc-link" href="#eclosion-implantacion">Eclosión e implantación</a></li>
+                <li><a class="toc-link" href="#primera-decision">Primera decisión de linaje: trofectodermo frente a masa celular interna</a></li>
+                <li><a class="toc-link" href="#cavitacion">Cavitación y formación del blastocele</a></li>
+                <li><a class="toc-link" href="#segunda-decision">Segunda decisión de linaje: epiblasto frente a endodermo primitivo</a></li>
+                <li><a class="toc-link" href="#eclosion-implantacion">Eclosión, implantación y cilindro embrionario</a></li>
               </ul>
             </li>
             <li>
               <a class="toc-link" href="#gastrulacion">Gastrulación</a>
               <ul class="toc-sub">
-                <li><a class="toc-link" href="#eje-ap">Eje anteroposterior</a></li>
-                <li><a class="toc-link" href="#linea-primitiva">Línea primitiva</a></li>
+                <li><a class="toc-link" href="#eje-ap">Especificación del eje anteroposterior embrionario</a></li>
+                <li><a class="toc-link" href="#linea-primitiva">Formación de la línea primitiva</a></li>
                 <li><a class="toc-link" href="#amnios">Formación del amnios</a></li>
-                <li><a class="toc-link" href="#endodermo-definitivo">Endodermo definitivo</a></li>
-                <li><a class="toc-link" href="#nodo-snc">Nodo y SNC primitivo</a></li>
+                <li><a class="toc-link" href="#endodermo-definitivo">Formación del endodermo definitivo</a></li>
+                <li><a class="toc-link" href="#nodo-snc">Función organizadora del nodo y formación del sistema nervioso central primitivo</a></li>
                 <li><a class="toc-link" href="#mesodermo">Formación del mesodermo</a></li>
-                <li><a class="toc-link" href="#asimetria-id">Asimetría izquierda–derecha</a></li>
-                <li><a class="toc-link" href="#fin-gastrulacion">Fin de la gastrulación</a></li>
+                <li><a class="toc-link" href="#asimetria-id">Desarrollo de la asimetría izquierda–derecha</a></li>
+                <li><a class="toc-link" href="#fin-gastrulacion">Fin de la gastrulación y restricción del potencial del epiblasto</a></li>
               </ul>
             </li>
             <li><a class="toc-link" href="#conclusion">Conclusión</a></li>
-            <li><a class="toc-link" href="#referencias">Referencias (46)</a></li>
+            <li><a class="toc-link" href="#referencias">Referencias</a></li>
           </ul>
         </nav>
       </div>
@@ -797,35 +775,13 @@
         <h2 class="sidebar-card-title">Figuras</h2>
         <div class="sidebar-figures">
           <a href="#figura-1" class="sidebar-fig-link">
-            <span><strong>Fig. 1</strong> · Fecundación <em>in vivo</em></span>
+            <span><strong>Figura 1</strong></span>
             <span>↗</span>
           </a>
           <a href="#figura-2" class="sidebar-fig-link">
-            <span><strong>Fig. 2</strong> · Segmentación rotacional</span>
+            <span><strong>Figura 2</strong></span>
             <span>↗</span>
           </a>
-        </div>
-      </div>
-
-      <div class="sidebar-card">
-        <h2 class="sidebar-card-title">Datos del artículo</h2>
-        <div class="sidebar-meta-grid">
-          <div class="meta-stat">
-            <strong>~22 min</strong>
-            <span>Tiempo de lectura</span>
-          </div>
-          <div class="meta-stat">
-            <strong>46</strong>
-            <span>Referencias</span>
-          </div>
-          <div class="meta-stat">
-            <strong>2</strong>
-            <span>Figuras interactivas</span>
-          </div>
-          <div class="meta-stat">
-            <strong>14 pp.</strong>
-            <span>Edición PDF original</span>
-          </div>
         </div>
       </div>
     </aside>
@@ -834,10 +790,10 @@
   <footer class="journal-footer">
     <div class="footer-inner">
       <div>
-        <strong style="color: var(--text);">Developmental Nature</strong> · Biología del Desarrollo · Edición digital interactiva
+        <strong style="color: var(--text);">Developmental Nature</strong>
       </div>
       <div>
-        Alarcón–Ramírez, Daryanani–Sadarangani, Escudero–Castañeda &amp; Perea–Santaella (2027)
+        Biología del Desarrollo
       </div>
     </div>
   </footer>
