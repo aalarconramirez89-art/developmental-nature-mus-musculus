@@ -1,77 +1,36 @@
 (() => {
   'use strict';
 
-  const body = document.body;
   const articleBody = document.getElementById('articleBody');
-  const progressBar = document.getElementById('readingProgress');
   const toastEl = document.getElementById('toast');
 
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  /* --------------------------------------------------------------------------
-     1. Theme & Typography Controls
-     -------------------------------------------------------------------------- */
-  const themeButtons = document.querySelectorAll('.theme-btn');
-  const savedTheme = localStorage.getItem('devnat-theme') || 'light';
-  applyTheme(savedTheme);
-
-  function applyTheme(theme) {
-    if (theme === 'light') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', theme);
-    }
-    themeButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.theme === theme);
-    });
-    localStorage.setItem('devnat-theme', theme);
-  }
-
-  themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
-  });
-
-  let fontScale = parseFloat(localStorage.getItem('devnat-font-scale') || '1.075');
-  function applyFontScale(size) {
-    fontScale = Math.min(1.38, Math.max(0.92, size));
-    document.documentElement.style.setProperty('--body-size', `${fontScale.toFixed(3)}rem`);
-    localStorage.setItem('devnat-font-scale', fontScale.toFixed(3));
-  }
-  applyFontScale(fontScale);
-
-  document.getElementById('fontDecrease')?.addEventListener('click', () => applyFontScale(fontScale - 0.06));
-  document.getElementById('fontReset')?.addEventListener('click', () => applyFontScale(1.075));
-  document.getElementById('fontIncrease')?.addEventListener('click', () => applyFontScale(fontScale + 0.06));
-  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
-
-  /* --------------------------------------------------------------------------
-     2. Interactive Author -> Affiliation Highlight
-     -------------------------------------------------------------------------- */
-  const authorBtns = document.querySelectorAll('.author-btn');
-  authorBtns.forEach((btn) => {
+  /* 1. Author click -> expand affiliations and highlight */
+  const affDetails = document.getElementById('affiliationsDetails');
+  const authorLinks = document.querySelectorAll('.author-link');
+  authorLinks.forEach((btn) => {
     btn.addEventListener('click', () => {
       const affId = `aff-${btn.dataset.aff}`;
-      const isAlreadyActive = btn.classList.contains('active');
-      authorBtns.forEach((b) => b.classList.remove('active'));
+      const wasActive = btn.classList.contains('active');
+      authorLinks.forEach((b) => b.classList.remove('active'));
       document.querySelectorAll('.affiliations-list li').forEach((li) => li.classList.remove('highlight'));
 
-      if (!isAlreadyActive) {
+      if (!wasActive) {
+        if (affDetails) affDetails.open = true;
         btn.classList.add('active');
         document.getElementById(affId)?.classList.add('highlight');
       }
     });
   });
 
-  /* --------------------------------------------------------------------------
-     3. Reading Progress Bar & Scroll-Spy (TOC + Developmental Timeline)
-     -------------------------------------------------------------------------- */
+  /* 2. Scroll-spy on right-rail Table of Contents */
   const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
-  const stagePills = Array.from(document.querySelectorAll('.stage-pill'));
   const sectionTargets = tocLinks
     .map((link) => {
       const id = link.getAttribute('href')?.slice(1);
@@ -80,60 +39,24 @@
     })
     .filter(Boolean);
 
-  const stageMap = {
-    gametogenesis: 'gametogenesis',
-    espermatogenesis: 'gametogenesis',
-    ovogenesis: 'gametogenesis',
-    fecundacion: 'fecundacion',
-    segmentacion: 'segmentacion',
-    blastulacion: 'blastulacion',
-    'primera-decision': 'blastulacion',
-    cavitacion: 'blastulacion',
-    'segunda-decision': 'blastulacion',
-    'eclosion-implantacion': 'blastulacion',
-    gastrulacion: 'gastrulacion',
-    'eje-ap': 'gastrulacion',
-    'linea-primitiva': 'gastrulacion',
-    amnios: 'gastrulacion',
-    'endodermo-definitivo': 'gastrulacion',
-    'nodo-snc': 'gastrulacion',
-    mesodermo: 'gastrulacion',
-    'asimetria-id': 'gastrulacion',
-    'fin-gastrulacion': 'gastrulacion',
-    conclusion: 'conclusion',
-  };
-
-  function onScroll() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    progressBar.style.width = `${pct}%`;
-
+  function updateActiveSection() {
     let current = sectionTargets[0];
-    const offset = 120;
+    const offset = 110;
     for (const item of sectionTargets) {
       if (item.el.getBoundingClientRect().top <= offset) {
         current = item;
       }
     }
-
     if (current) {
       tocLinks.forEach((l) => l.classList.remove('active'));
       current.link.classList.add('active');
-
-      const activeStage = stageMap[current.id];
-      stagePills.forEach((pill) => {
-        pill.classList.toggle('active', pill.dataset.stage === activeStage);
-      });
     }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  updateActiveSection();
 
-  /* --------------------------------------------------------------------------
-     4. Automatic Citation Linking + Interactive Reference Preview Popover
-     -------------------------------------------------------------------------- */
+  /* 3. Automatic in-text citation linking + reference preview popover */
   const citationRules = [
     { re: /Alarcon y Marikawa,\s*2022/g, id: 'ref-alarcon-2022' },
     { re: /Aoki,\s*2022/g, id: 'ref-aoki-2022' },
@@ -203,18 +126,16 @@
     if (!refItem) return;
 
     const refClone = refItem.querySelector('div').cloneNode(true);
-    const externalLink = refClone.querySelector('a.ref-doi-badge');
+    const linksWrap = refClone.querySelector('.ref-links');
+    const externalLink = linksWrap?.querySelector('a');
     const externalHref = externalLink ? externalLink.href : null;
-    const externalText = externalLink ? externalLink.textContent : null;
-    if (externalLink) externalLink.remove();
+    if (linksWrap) linksWrap.remove();
 
     popoverBody.innerHTML = `
-      <div class="cite-popover-entry">
-        <div>${refClone.innerHTML.trim()}</div>
-        <div class="cite-popover-actions">
-          <a href="#${refId}" class="mini-pill-link" data-jump-ref="${refId}">Ver en Referencias ↓</a>
-          ${externalHref ? `<a href="${externalHref}" target="_blank" rel="noopener noreferrer" class="mini-pill-link">${externalText}</a>` : ''}
-        </div>
+      <div>${refClone.innerHTML.trim()}</div>
+      <div class="cite-popover-actions">
+        <a href="#${refId}" data-jump-ref="${refId}">Ir a Referencias</a>
+        ${externalHref ? `<a href="${externalHref}" target="_blank" rel="noopener noreferrer">Abrir artículo</a>` : ''}
       </div>
     `;
 
@@ -245,7 +166,6 @@
     closePopover();
     const refEl = document.getElementById(refId);
     if (!refEl) return;
-    // Clear active reference filter if hidden
     if (refEl.classList.contains('hidden-by-filter')) {
       const refSearch = document.getElementById('refSearch');
       if (refSearch) {
@@ -256,7 +176,7 @@
     refEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     document.querySelectorAll('.ref-item.flash-highlight').forEach((el) => el.classList.remove('flash-highlight'));
     refEl.classList.add('flash-highlight');
-    setTimeout(() => refEl.classList.remove('flash-highlight'), 2800);
+    setTimeout(() => refEl.classList.remove('flash-highlight'), 2400);
   }
 
   articleBody.addEventListener('click', (e) => {
@@ -280,9 +200,7 @@
     closePopover();
   });
 
-  /* --------------------------------------------------------------------------
-     5. Reference Filter Search
-     -------------------------------------------------------------------------- */
+  /* 4. Filter references */
   const refSearch = document.getElementById('refSearch');
   const refItems = Array.from(document.querySelectorAll('#referencesList .ref-item'));
   refSearch?.addEventListener('input', () => {
@@ -293,12 +211,10 @@
     });
   });
 
-  /* --------------------------------------------------------------------------
-     6. Cite Modal & Copy Buttons
-     -------------------------------------------------------------------------- */
+  /* 5. Cite modal & copy actions */
   const citeModal = document.getElementById('citeModal');
-  document.getElementById('openCiteBtn')?.addEventListener('click', () => {
-    citeModal.classList.add('open');
+  document.querySelectorAll('[data-open-cite]').forEach((btn) => {
+    btn.addEventListener('click', () => citeModal.classList.add('open'));
   });
 
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
@@ -307,37 +223,43 @@
       if (!target) return;
       try {
         await navigator.clipboard.writeText(target.textContent.trim());
-        showToast('Cita copiada al portapapeles');
+        showToast('Copiado al portapapeles');
       } catch {
-        showToast('Selecciona el texto manualmente para copiar');
+        showToast('Selecciona el texto para copiarlo');
       }
     });
   });
 
-  /* --------------------------------------------------------------------------
-     7. Figure Lightbox Modal
-     -------------------------------------------------------------------------- */
+  document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Enlace copiado al portapapeles');
+    } catch {
+      showToast(window.location.href);
+    }
+  });
+
+  /* 6. Figure Lightbox */
   const lightboxModal = document.getElementById('lightboxModal');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxStage = document.getElementById('lightboxStage');
   const lightboxCaption = document.getElementById('lightboxCaption');
 
-  document.querySelectorAll('.figure-canvas[data-lightbox]').forEach((canvas) => {
-    canvas.addEventListener('click', () => {
-      const fig = canvas.closest('figure');
-      const svg = canvas.querySelector('svg');
-      const caption = fig?.querySelector('figcaption');
-      if (!svg) return;
-      lightboxTitle.textContent = canvas.dataset.lightbox === 'figura-1'
-        ? 'Figura 1'
-        : 'Figura 2';
-      lightboxStage.innerHTML = svg.outerHTML;
-      lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
-      lightboxModal.classList.add('open');
-    });
+  function openLightbox(figId) {
+    const fig = document.getElementById(figId);
+    const svg = fig?.querySelector('svg');
+    const caption = fig?.querySelector('figcaption');
+    if (!svg) return;
+    lightboxTitle.textContent = figId === 'figura-1' ? 'Figura 1' : 'Figura 2';
+    lightboxStage.innerHTML = svg.outerHTML;
+    lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
+    lightboxModal.classList.add('open');
+  }
+
+  document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
+    trigger.addEventListener('click', () => openLightbox(trigger.dataset.lightbox));
   });
 
-  /* Modal close handling */
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.getElementById(btn.dataset.closeModal)?.classList.remove('open');
