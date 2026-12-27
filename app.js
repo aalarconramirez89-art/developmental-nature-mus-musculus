@@ -329,8 +329,8 @@
       const caption = fig?.querySelector('figcaption');
       if (!svg) return;
       lightboxTitle.textContent = canvas.dataset.lightbox === 'figura-1'
-        ? 'Figura 1 — Secuencia de eventos durante la fecundación'
-        : 'Figura 2 — Segmentación rotacional asincrónica en Mus musculus';
+        ? 'Figura 1'
+        : 'Figura 2';
       lightboxStage.innerHTML = svg.outerHTML;
       lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
       lightboxModal.classList.add('open');
