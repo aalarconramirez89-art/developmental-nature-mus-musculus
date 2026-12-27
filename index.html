@@ -4,113 +4,88 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Desarrollo embrionario de Mus musculus: de la gametogénesis a la gastrulación | Developmental Nature</title>
-  <meta name="description" content="Artículo de revisión sobre el desarrollo embrionario temprano de Mus musculus: gametogénesis, fecundación, segmentación, blastulación y gastrulación." />
+  <meta name="description" content="Artículo de revisión: Desarrollo embrionario de Mus musculus: de la gametogénesis a la gastrulación. Developmental Nature." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
-
-  <!-- Top Journal Masthead -->
-  <header class="journal-topbar">
-    <div class="journal-red-stripe"></div>
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <a href="#top" class="journal-logo">Developmental <span>Nature</span></a>
-        <span class="journal-section-pill">Biología del Desarrollo</span>
+  <!-- Journal Masthead -->
+  <header class="journal-header" id="top">
+    <div class="journal-header-inner">
+      <div class="journal-brand">
+        <a href="#top" class="journal-wordmark">Developmental Nature</a>
+        <span class="journal-subbrand">Biología del Desarrollo</span>
       </div>
-      <div class="topbar-controls">
-        <div class="theme-segmented" role="group" aria-label="Tamaño de texto">
-          <button type="button" id="fontDecrease" title="Reducir tamaño de texto">A−</button>
-          <button type="button" id="fontReset" title="Tamaño estándar">A</button>
-          <button type="button" id="fontIncrease" title="Aumentar tamaño de texto">A+</button>
-        </div>
-        <div class="theme-segmented" role="group" aria-label="Tema de lectura">
-          <button type="button" class="theme-btn active" data-theme="light" title="Modo claro">Claro</button>
-          <button type="button" class="theme-btn" data-theme="sepia" title="Modo sepia">Sepia</button>
-          <button type="button" class="theme-btn" data-theme="dark" title="Modo oscuro">Oscuro</button>
-        </div>
-        <button type="button" class="icon-btn" id="openCiteBtn" title="Citar este artículo">
-          <span>❞</span><span class="btn-label">Citar</span>
-        </button>
-        <button type="button" class="icon-btn primary" id="printBtn" title="Imprimir o guardar como PDF">
-          <span>⎙</span><span class="btn-label">Imprimir / PDF</span>
-        </button>
-      </div>
+      <nav class="journal-nav" aria-label="Navegación de la revista">
+        <a href="#resumen">Resumen</a>
+        <a href="#figura-1">Figuras</a>
+        <a href="#referencias">Referencias</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero Article Metadata -->
-  <section class="article-hero" id="top">
-    <div class="hero-inner">
-      <div class="article-kicker-row">
-        <div class="kicker-badges">
-          <span class="badge-review">Artículo de revisión</span>
-          <span class="badge-discipline">Biología del Desarrollo</span>
-        </div>
-        <div class="doi-chip">
-          <span>https://doi.org/10.1038/7453253385013</span>
-        </div>
-      </div>
-
-      <h1 class="article-title">
-        Desarrollo embrionario de <em>Mus musculus</em>: de la gametogénesis a la gastrulación
-      </h1>
-
-      <div class="dates-bar" style="border-top: none; padding-top: 0; margin-bottom: 1.15rem;">
-        <span>Recibido: 4 de octubre de 2026</span>
-        <span>Aceptado: 30 de diciembre de 2026</span>
-        <span>Publicado online: 7 de enero de 2027</span>
-      </div>
-
-      <ul class="authors-list" aria-label="Autores">
-        <li class="author-item">
-          <button type="button" class="author-btn" data-aff="1">Alberto Alarcón–Ramírez<sup class="author-sup">1*</sup></button>,
-        </li>
-        <li class="author-item">
-          <button type="button" class="author-btn" data-aff="2">Nimarta Daryanani–Sadarangani<sup class="author-sup">2*</sup></button>,
-        </li>
-        <li class="author-item">
-          <button type="button" class="author-btn" data-aff="3">María Escudero–Castañeda<sup class="author-sup">3*</sup></button>,
-        </li>
-        <li class="author-item">
-          <button type="button" class="author-btn" data-aff="4">Ian Perea–Santaella<sup class="author-sup">4*</sup></button>
-        </li>
-      </ul>
-
-      <div class="affiliations-box" style="margin-bottom: 0;">
-        <ol class="affiliations-list">
-          <li id="aff-1">MorenoLab. NeuroAD. Dpto. de Biología Celular, Genética y Fisiología. Facultad de Ciencias. Universidad de Málaga.</li>
-          <li id="aff-2">D–04 Precision Allergy Translational Hub. IBIMA Plataforma BIONAND, Málaga.</li>
-          <li id="aff-3">Patología, Genética y Biotecnología de Especies Acuícolas Cultivadas. Grupo PAIDI RMN0112. Dpto. de Microbiología. Facultad de Ciencias. Universidad de Málaga.</li>
-          <li id="aff-4">BagliettoLab. NeuroAD. Dpto. de Biología Celular, Genética y Fisiología. Facultad de Ciencias. Universidad de Málaga.</li>
-        </ol>
-        <p class="equal-contrib">* Todos los autores indicados contribuyeron por igual a este trabajo.</p>
-      </div>
+  <!-- Breadcrumb -->
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+      <a href="#top">Developmental Nature</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span>Biología del Desarrollo</span>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span>Artículo de revisión</span>
     </div>
+  </div>
+
+  <!-- Article Header -->
+  <section class="article-header">
+    <div class="article-meta-top">
+      <span class="article-type">Artículo de revisión</span>
+      <span class="meta-pipe" aria-hidden="true">|</span>
+      <span>Publicado online: 7 de enero de 2027</span>
+    </div>
+
+    <h1 class="article-title">
+      Desarrollo embrionario de <em>Mus musculus</em>: de la gametogénesis a la gastrulación
+    </h1>
+
+    <ul class="authors-row" aria-label="Autores">
+      <li><button type="button" class="author-link" data-aff="1">Alberto Alarcón–Ramírez</button><sup class="author-sup">1*</sup>,</li>
+      <li><button type="button" class="author-link" data-aff="2">Nimarta Daryanani–Sadarangani</button><sup class="author-sup">2*</sup>,</li>
+      <li><button type="button" class="author-link" data-aff="3">María Escudero–Castañeda</button><sup class="author-sup">3*</sup>,</li>
+      <li><button type="button" class="author-link" data-aff="4">Ian Perea–Santaella</button><sup class="author-sup">4*</sup></li>
+    </ul>
+
+    <div class="article-journal-line">
+      <span><em>Developmental Nature</em> (2027)</span>
+      <span class="meta-pipe" aria-hidden="true">|</span>
+      <button type="button" class="text-action-btn" data-open-cite>Citar este artículo</button>
+    </div>
+
+    <details class="affiliations-details" id="affiliationsDetails" open>
+      <summary>Afiliaciones</summary>
+      <ol class="affiliations-list">
+        <li id="aff-1">MorenoLab. NeuroAD. Dpto. de Biología Celular, Genética y Fisiología. Facultad de Ciencias. Universidad de Málaga.</li>
+        <li id="aff-2">D–04 Precision Allergy Translational Hub. IBIMA Plataforma BIONAND, Málaga.</li>
+        <li id="aff-3">Patología, Genética y Biotecnología de Especies Acuícolas Cultivadas. Grupo PAIDI RMN0112. Dpto. de Microbiología. Facultad de Ciencias. Universidad de Málaga.</li>
+        <li id="aff-4">BagliettoLab. NeuroAD. Dpto. de Biología Celular, Genética y Fisiología. Facultad de Ciencias. Universidad de Málaga.</li>
+      </ol>
+      <p class="equal-contrib">* Todos los autores indicados contribuyeron por igual a este trabajo.</p>
+    </details>
   </section>
 
-  <!-- Main Content + Sidebar -->
-  <div class="article-layout">
+  <!-- Main Two-Column Content -->
+  <div class="page-grid">
     <main class="article-body" id="articleBody">
       <!-- Resumen -->
-      <section class="abstract-card" id="resumen">
+      <section class="abstract-section" id="resumen">
         <h2>Resumen</h2>
         <p>
           El ratón doméstico (<em>Mus musculus</em>) sigue siendo el modelo mamífero de referencia en biología del desarrollo por su manejabilidad, las herramientas de modificación genética <em>in vivo</em> y su utilidad biomédica. Este trabajo revisa su embriogénesis temprana desde la gametogénesis hasta la gastrulación. El recorrido parte de la especificación inductiva de las células germinales primordiales, el control dimórfico de la meiosis y la maduración de ambos gametos. En la fecundación oviductal destacan el inicio temprano de la reacción acrosómica, la fusión del espermatozoide con el ovocito, el bloqueo lento a la polispermia y la migración pronuclear ligada a la reprogramación epigenética. Sigue una segmentación lenta, rotacional y asincrónica, con activación bifásica del genoma cigótico, pérdida progresiva de totipotencia y compactación hasta formar una mórula de 32 células. Durante la blastulación (E3.25–E5.5), la polaridad celular separa trofectodermo y masa celular interna mientras la cavitación abre el blastocele; después, la señalización paracrina segrega epiblasto y endodermo primitivo antes de la eclosión, la implantación uterina (~E4.5) y la remodelación en cilindro embrionario. Por último, la gastrulación (E5.75–E8.0) define los ejes corporales y las tres capas germinales mediante el endodermo visceral anterior, la línea primitiva y el nodo, responsable de la inducción neural y la asimetría izquierda–derecha, hasta que el epiblasto pierde su pluripotencia al formarse los primeros somitas.
         </p>
-        <div class="keywords-row">
-          <strong>Palabras clave:</strong>
-          <span class="kw-chip"><em>Mus musculus</em></span>
-          <span class="kw-chip">desarrollo</span>
-          <span class="kw-chip">gametogénesis</span>
-          <span class="kw-chip">fecundación</span>
-          <span class="kw-chip">segmentación</span>
-          <span class="kw-chip">blastulación</span>
-          <span class="kw-chip">gastrulación</span>
-        </div>
+        <p class="keywords-line">
+          <strong>Palabras clave:</strong> <em>Mus musculus</em>, desarrollo, gametogénesis, fecundación, segmentación, blastulación, gastrulación.
+        </p>
       </section>
 
       <!-- Introducción -->
@@ -166,7 +141,7 @@
 
         <!-- Figura 1 -->
         <figure class="article-figure" id="figura-1">
-          <div class="figure-canvas" data-lightbox="figura-1" title="Haz clic para ampliar la Figura 1">
+          <div class="figure-canvas" data-lightbox="figura-1" title="Ampliar Figura 1">
             <svg viewBox="0 0 980 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura 1. Secuencia de eventos durante la fecundación en ratón definida mediante microscopía in vivo">
               <defs>
                 <radialGradient id="oocyteFill" cx="48%" cy="48%" r="55%">
@@ -185,17 +160,13 @@
                 </marker>
               </defs>
 
-              <!-- Outer Frame -->
               <rect x="4" y="4" width="972" height="404" rx="4" fill="#ffffff" stroke="#4f7fb8" stroke-width="2.5" />
-
-              <!-- Row Divider -->
               <line x1="6" y1="206" x2="974" y2="206" stroke="#8fb0d3" stroke-width="1.5" />
 
-              <!-- ================= ROW 1: FASE ESTÁTICA ================= -->
+              <!-- ROW 1: FASE ESTÁTICA -->
               <rect x="6" y="6" width="28" height="199" fill="#324667" />
               <text x="24" y="106" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 24 106)">Fase estática</text>
 
-              <!-- Top Stage Headers Row 1 -->
               <rect x="40" y="9" width="172" height="22" rx="3" fill="#a894ce" />
               <text x="126" y="24" fill="#1b2230" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Unión del espermatozoide</text>
 
@@ -205,7 +176,6 @@
               <rect x="408" y="9" width="558" height="22" rx="3" fill="#ec8d38" />
               <text x="687" y="24" fill="#1b2230" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Descondensación del espermatozoide</text>
 
-              <!-- Chevrons Row 1 -->
               <g fill="none" stroke="#475e80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="214,102 221,109 214,116" />
                 <polyline points="398,102 405,109 398,116" />
@@ -213,21 +183,17 @@
                 <polyline points="774,102 781,109 774,116" />
               </g>
 
-              <!-- Panel 1.1: Unión del espermatozoide -->
+              <!-- Panel 1.1 -->
               <g transform="translate(126,112)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
-                <!-- Cytoplasmic arcs -->
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="2" />
                 <path d="M -12 -18 C 12 -20, 32 -12, 30 4 C 28 22, 8 34, -14 36" fill="none" stroke="#db742e" stroke-width="2" />
                 <path d="M 4 8 C 28 8, 46 20, 40 38 C 34 52, 8 54, -10 48" fill="none" stroke="#db742e" stroke-width="2" />
-                <!-- First polar body -->
                 <ellipse cx="-44" cy="40" rx="13" ry="8" transform="rotate(35 -44 40)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2" />
                 <circle cx="-44" cy="40" r="3" fill="#1692a6" />
-                <!-- Maternal MII spindle -->
                 <ellipse cx="-52" cy="0" rx="7" ry="15" fill="none" stroke="#d94f3d" stroke-width="1.6" />
                 <line x1="-58" y1="-2" x2="-46" y2="-2" stroke="#1299ad" stroke-width="3" stroke-linecap="round" />
                 <line x1="-58" y1="3" x2="-46" y2="3" stroke="#1299ad" stroke-width="3" stroke-linecap="round" />
-                <!-- Approaching sperm at top -->
                 <path d="M -38 -74 Q -24 -68 -14 -63" fill="none" stroke="#9b5f35" stroke-width="2" stroke-linecap="round" />
                 <path d="M -14 -63 C -8 -69, 4 -67, 8 -61 C 2 -57, -9 -57, -14 -63 Z" fill="#138ba3" stroke="#0c5c6e" stroke-width="1.2" />
                 <circle cx="-11" cy="-63" r="2.2" fill="#d94f3d" />
@@ -236,7 +202,7 @@
               <text x="44" y="187" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Primer cuerpo</text>
               <text x="44" y="198" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">polar</text>
 
-              <!-- Panel 1.2: Fusión del espermatozoide -->
+              <!-- Panel 1.2 -->
               <g transform="translate(310,112)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="2" />
@@ -244,11 +210,9 @@
                 <path d="M 4 8 C 28 8, 46 20, 40 38 C 34 52, 8 54, -10 48" fill="none" stroke="#db742e" stroke-width="2" />
                 <ellipse cx="-44" cy="40" rx="13" ry="8" transform="rotate(35 -44 40)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2" />
                 <circle cx="-44" cy="40" r="3" fill="#1692a6" />
-                <!-- Resuming meiosis (anaphase) -->
                 <path d="M -55 -16 L -48 0 L -55 16 M -47 -16 L -54 0 L -47 16" fill="none" stroke="#d94f3d" stroke-width="1.5" />
                 <circle cx="-51" cy="-9" r="3.2" fill="#1299ad" />
                 <circle cx="-51" cy="9" r="3.2" fill="#1299ad" />
-                <!-- Fusing sperm -->
                 <path d="M -26 -74 Q -14 -68 -8 -61" fill="none" stroke="#9b5f35" stroke-width="2" />
                 <path d="M -10 -57 C -4 -63, 7 -61, 10 -55 C 4 -50, -6 -51, -10 -57 Z" fill="#138ba3" stroke="#0c5c6e" stroke-width="1.2" />
                 <circle cx="0" cy="-56" r="2.2" fill="#d94f3d" />
@@ -257,7 +221,7 @@
               <text x="200" y="187" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Reanudación</text>
               <text x="200" y="198" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">de la meiosis</text>
 
-              <!-- Panel 1.3: Descondensación 1 -->
+              <!-- Panel 1.3 -->
               <g transform="translate(495,112)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="2" />
@@ -268,19 +232,17 @@
                 <circle cx="-50" cy="-11" r="3.5" fill="#1299ad" />
                 <circle cx="-50" cy="11" r="3.5" fill="#1299ad" />
                 <line x1="-50" y1="-8" x2="-50" y2="8" stroke="#d94f3d" stroke-width="2" />
-                <!-- Sperm inside top cortex -->
                 <path d="M -14 -72 Q -6 -62 -3 -54" fill="none" stroke="#9b5f35" stroke-width="1.8" />
                 <ellipse cx="2" cy="-51" rx="8" ry="5" fill="#138ba3" />
                 <ellipse cx="4" cy="-51" rx="3" ry="3.5" fill="#d94f3d" />
               </g>
-              <!-- Zoom inset 1 -->
               <rect x="526" y="160" width="54" height="39" rx="4" fill="#fffaf3" stroke="#94a3b8" stroke-width="1.2" />
               <path d="M 538 184 C 546 168, 566 168, 572 178 C 566 190, 548 190, 538 184 Z" fill="#138ba3" />
               <path d="M 536 184 Q 542 190 549 187" fill="none" stroke="#d94f3d" stroke-width="3" stroke-linecap="round" />
               <text x="458" y="187" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Carga de histonas</text>
               <text x="458" y="198" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">maternas</text>
 
-              <!-- Panel 1.4: Descondensación 2 -->
+              <!-- Panel 1.4 -->
               <g transform="translate(684,112)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="2" />
@@ -291,16 +253,14 @@
                 <circle cx="-50" cy="-12" r="3.6" fill="#1299ad" />
                 <circle cx="-50" cy="12" r="3.6" fill="#1299ad" />
                 <line x1="-50" y1="-8" x2="-50" y2="8" stroke="#d94f3d" stroke-width="2" />
-                <!-- Decondensing chromatin -->
                 <path d="M -6 -50 C -2 -58, 10 -57, 12 -49 C 8 -43, -3 -44, -6 -50 Z" fill="#d94f3d" />
                 <circle cx="4" cy="-51" r="3.5" fill="#138ba3" />
               </g>
-              <!-- Zoom inset 2 -->
               <rect x="714" y="160" width="54" height="39" rx="4" fill="#fffaf3" stroke="#94a3b8" stroke-width="1.2" />
               <path d="M 725 182 C 728 167, 754 166, 760 180 C 756 193, 730 193, 725 182 Z" fill="#d94f3d" />
               <ellipse cx="744" cy="178" rx="9" ry="5" fill="#138ba3" />
 
-              <!-- Panel 1.5: Descondensación 3 -->
+              <!-- Panel 1.5 -->
               <g transform="translate(874,112)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="2" />
@@ -311,18 +271,15 @@
                 <circle cx="-50" cy="-12" r="3.6" fill="#1299ad" />
                 <circle cx="-50" cy="12" r="3.6" fill="#1299ad" />
                 <line x1="-50" y1="-8" x2="-50" y2="8" stroke="#d94f3d" stroke-width="2" />
-                <!-- Fully decondensed red sperm mass -->
                 <ellipse cx="4" cy="-48" rx="10" ry="7" fill="#d94f3d" />
               </g>
-              <!-- Zoom inset 3 -->
               <rect x="904" y="160" width="54" height="39" rx="4" fill="#fffaf3" stroke="#94a3b8" stroke-width="1.2" />
               <path d="M 914 181 C 916 165, 945 163, 952 178 C 950 194, 920 194, 914 181 Z" fill="#d94f3d" />
 
-              <!-- ================= ROW 2: FASE MÓVIL ================= -->
+              <!-- ROW 2: FASE MÓVIL -->
               <rect x="6" y="207" width="28" height="199" fill="#324667" />
               <text x="24" y="307" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 24 307)">Fase móvil</text>
 
-              <!-- Top Stage Headers Row 2 -->
               <rect x="40" y="211" width="356" height="22" rx="3" fill="#9eb95b" />
               <text x="218" y="226" fill="#1b2230" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">La corriente citoplasmática aleja al espermatozoide del huso</text>
 
@@ -332,7 +289,6 @@
               <rect x="786" y="211" width="180" height="22" rx="3" fill="#6db4df" />
               <text x="876" y="226" fill="#1b2230" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Migración de los pronúcleos</text>
 
-              <!-- Chevrons Row 2 -->
               <g fill="none" stroke="#475e80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="214,312 221,319 214,326" />
                 <polyline points="398,312 405,319 398,326" />
@@ -340,7 +296,7 @@
                 <polyline points="774,312 781,319 774,326" />
               </g>
 
-              <!-- Panel 2.1: Cytoplasmic flow 1 -->
+              <!-- Panel 2.1 -->
               <g transform="translate(126,318)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="1.6" opacity="0.65" />
@@ -350,14 +306,12 @@
                 <circle cx="-50" cy="-12" r="3.8" fill="#1299ad" />
                 <circle cx="-50" cy="12" r="3.8" fill="#1299ad" />
                 <line x1="-50" y1="-8" x2="-50" y2="8" stroke="#d94f3d" stroke-width="2" />
-                <!-- Flow arrows pushing sperm away from spindle -->
                 <path d="M -32 -26 C -10 -34, 18 -32, 34 -18" fill="none" stroke="#4f7396" stroke-width="2.4" marker-end="url(#arrowBlue)" />
                 <path d="M -26 24 C 0 34, 24 28, 38 12" fill="none" stroke="#4f7396" stroke-width="2.2" marker-end="url(#arrowBlue)" />
-                <!-- Moving sperm chromatin -->
                 <circle cx="14" cy="-42" r="9.5" fill="#138ba3" stroke="#0d5b6c" stroke-width="1.5" />
               </g>
 
-              <!-- Panel 2.2: Cytoplasmic flow 2 -->
+              <!-- Panel 2.2 -->
               <g transform="translate(310,318)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
                 <path d="M -8 -44 C 24 -46, 46 -26, 42 -6 C 39 7, 14 7, -4 6" fill="none" stroke="#db742e" stroke-width="1.6" opacity="0.65" />
@@ -366,40 +320,32 @@
                 <circle cx="-44" cy="40" r="2.8" fill="#1692a6" />
                 <circle cx="-50" cy="-14" r="4" fill="#1299ad" />
                 <circle cx="-48" cy="12" r="4" fill="#1299ad" />
-                <!-- Sweeping cytoplasmic current -->
                 <path d="M -26 -24 C 0 -40, 28 -30, 42 -6" fill="none" stroke="#4f7396" stroke-width="2.4" marker-end="url(#arrowBlue)" />
                 <path d="M -22 22 C 8 36, 32 24, 44 6" fill="none" stroke="#4f7396" stroke-width="2.2" marker-end="url(#arrowBlue)" />
                 <circle cx="30" cy="-32" r="10.5" fill="#138ba3" stroke="#0d5b6c" stroke-width="1.5" />
               </g>
 
-              <!-- Panel 2.3: Cortical flow 1 -->
+              <!-- Panel 2.3 -->
               <g transform="translate(495,318)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
-                <!-- Bulge for 2nd polar body -->
                 <ellipse cx="-56" cy="-22" rx="14" ry="12" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3" />
                 <circle cx="-56" cy="-22" r="4.5" fill="#1299ad" />
                 <circle cx="-38" cy="-10" r="5" fill="#1299ad" />
-                <!-- 1st polar body -->
                 <ellipse cx="-42" cy="42" rx="12" ry="7.5" transform="rotate(35 -42 42)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2" />
                 <circle cx="-42" cy="42" r="2.8" fill="#1692a6" />
-                <!-- Cortical dashed red arrows pulling toward furrow -->
                 <path d="M 28 -44 C 4 -54, -22 -48, -42 -32" fill="none" stroke="#c94a38" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowRed)" />
                 <path d="M 10 54 C -18 52, -40 36, -50 12" fill="none" stroke="#c94a38" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowRed)" />
                 <circle cx="24" cy="-38" r="11" fill="#138ba3" stroke="#0d5b6c" stroke-width="1.5" />
               </g>
 
-              <!-- Panel 2.4: Cortical flow 2 + 2nd polar body -->
+              <!-- Panel 2.4 -->
               <g transform="translate(684,318)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
-                <!-- 2nd polar body extruded -->
                 <ellipse cx="-52" cy="-36" rx="13" ry="9" transform="rotate(-35 -52 -36)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2.2" />
                 <circle cx="-52" cy="-36" r="3.6" fill="#1299ad" />
-                <!-- 1st polar body -->
                 <ellipse cx="-42" cy="42" rx="12" ry="7.5" transform="rotate(35 -42 42)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2" />
                 <circle cx="-42" cy="42" r="2.8" fill="#1692a6" />
-                <!-- Cortical flow toward furrow -->
                 <path d="M 16 -46 C -4 -52, -24 -46, -38 -32" fill="none" stroke="#c94a38" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowRed)" />
-                <!-- Female & male emerging pronuclei -->
                 <circle cx="-26" cy="-14" r="9" fill="#1698ad" stroke="#0d5b6c" stroke-width="1.5" />
                 <circle cx="10" cy="-34" r="12" fill="#138ba3" stroke="#0d5b6c" stroke-width="1.5" />
               </g>
@@ -407,26 +353,21 @@
               <text x="588" y="388" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Segundo</text>
               <text x="588" y="399" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">cuerpo polar</text>
 
-              <!-- Panel 2.5: Pronuclear migration -->
+              <!-- Panel 2.5 -->
               <g transform="translate(874,318)">
                 <circle cx="0" cy="0" r="64" fill="url(#oocyteFill)" stroke="#6c9ec7" stroke-width="3.5" />
-                <!-- Polar bodies -->
                 <ellipse cx="-46" cy="36" rx="12" ry="7.5" transform="rotate(35 -46 36)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2" />
                 <circle cx="-46" cy="36" r="2.8" fill="#1692a6" />
                 <ellipse cx="-55" cy="18" rx="10" ry="6.5" transform="rotate(65 -55 18)" fill="#d6e7f4" stroke="#6c9ec7" stroke-width="2" />
                 <circle cx="-55" cy="18" r="2.4" fill="#1692a6" />
-                <!-- Male pronucleus migrating inward -->
                 <circle cx="10" cy="-18" r="15" fill="#138ba3" stroke="#0c5c6e" stroke-width="1.8" />
                 <circle cx="14" cy="-21" r="3" fill="#7cd2e3" opacity="0.7" />
-                <!-- Female pronucleus migrating inward -->
                 <circle cx="-14" cy="12" r="12.5" fill="#1698ad" stroke="#0c5c6e" stroke-width="1.8" />
                 <circle cx="-17" cy="14" r="2.5" fill="#7cd2e3" opacity="0.7" />
-                <!-- Migration arrows -->
                 <line x1="28" y1="-34" x2="18" y2="-24" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrowDark)" />
                 <line x1="22" y1="-38" x2="13" y2="-28" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrowDark)" />
                 <line x1="-29" y1="26" x2="-21" y2="18" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrowDark)" />
               </g>
-              <!-- Labels for Pronuclei -->
               <line x1="876" y1="292" x2="844" y2="258" stroke="#334155" stroke-width="1" />
               <text x="802" y="251" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Pronúcleo</text>
               <text x="802" y="262" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">masculino</text>
@@ -435,11 +376,16 @@
               <text x="802" y="388" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Pronúcleo</text>
               <text x="802" y="399" fill="#1e293b" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">femenino</text>
             </svg>
-            <span class="figure-zoom-hint">⤢ Ampliar figura</span>
           </div>
-          <figcaption>
-            <strong>Figura 1.</strong> Secuencia de eventos durante la fecundación en ratón definida mediante microscopía <em>in vivo</em>. Esquema adaptado a partir de Skory <em>et al.</em> (2026).
-          </figcaption>
+          <div class="figure-footer">
+            <figcaption>
+              <strong>Figura 1.</strong> Secuencia de eventos durante la fecundación en ratón definida mediante microscopía <em>in vivo</em>. Esquema adaptado a partir de Skory <em>et al.</em> (2026).
+            </figcaption>
+            <button type="button" class="figure-expand-btn" data-lightbox="figura-1">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/></svg>
+              Ampliar imagen
+            </button>
+          </div>
         </figure>
       </section>
 
@@ -452,7 +398,7 @@
 
         <!-- Figura 2 -->
         <figure class="article-figure" id="figura-2">
-          <div class="figure-canvas" data-lightbox="figura-2" title="Haz clic para ampliar la Figura 2">
+          <div class="figure-canvas" data-lightbox="figura-2" title="Ampliar Figura 2">
             <svg viewBox="0 0 920 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura 2. Segmentación rotacional asincrónica en Mus musculus">
               <defs>
                 <marker id="stageArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -460,72 +406,53 @@
                 </marker>
               </defs>
 
-              <!-- Stage 1: Cigoto -->
               <g transform="translate(105,112)">
                 <text x="0" y="-86" fill="#1e293b" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Cigoto</text>
-                <!-- Zona pelúcida -->
                 <circle cx="0" cy="0" r="72" fill="#e8ecef" stroke="#7c8794" stroke-width="2" />
-                <!-- Zygote cytoplasm -->
                 <circle cx="0" cy="0" r="56" fill="#f7f8fa" stroke="#8c96a3" stroke-width="1.6" />
-                <!-- Polar body -->
                 <circle cx="40" cy="-44" r="6" fill="#ffffff" stroke="#7c8794" stroke-width="1.4" />
-                <!-- Two pronuclei -->
                 <circle cx="-18" cy="2" r="14" fill="#ffffff" stroke="#4b5563" stroke-width="1.6" />
                 <circle cx="-18" cy="2" r="3.2" fill="#1e293b" />
                 <circle cx="18" cy="2" r="14" fill="#ffffff" stroke="#4b5563" stroke-width="1.6" />
                 <circle cx="18" cy="2" r="3.2" fill="#1e293b" />
               </g>
 
-              <!-- Arrow 1 -->
               <line x1="194" y1="112" x2="242" y2="112" stroke="#475569" stroke-width="2.2" marker-end="url(#stageArrow)" />
 
-              <!-- Stage 2: n = 2 -->
               <g transform="translate(335,112)">
                 <text x="0" y="-86" fill="#1e293b" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">n = 2</text>
                 <circle cx="0" cy="0" r="72" fill="#e8ecef" stroke="#7c8794" stroke-width="2" />
-                <!-- Blastomere A (blue) -->
                 <path d="M -2 -55 C -46 -55, -62 -24, -62 0 C -62 24, -46 55, -2 55 C 2 35, 2 -35, -2 -55 Z" fill="#89b8e1" stroke="#467299" stroke-width="1.8" />
                 <text x="-31" y="6" fill="#1e293b" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">A</text>
-                <!-- Blastomere B (orange) -->
                 <path d="M 2 -55 C 46 -55, 62 -24, 62 0 C 62 24, 46 55, 2 55 C -2 35, -2 -35, 2 -55 Z" fill="#f5a569" stroke="#b86c33" stroke-width="1.8" />
                 <text x="31" y="6" fill="#1e293b" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">B</text>
               </g>
 
-              <!-- Arrow 2 -->
               <line x1="424" y1="112" x2="472" y2="112" stroke="#475569" stroke-width="2.2" marker-end="url(#stageArrow)" />
 
-              <!-- Stage 3: n = 3 -->
               <g transform="translate(565,112)">
                 <text x="0" y="-86" fill="#1e293b" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">n = 3</text>
                 <circle cx="0" cy="0" r="72" fill="#e8ecef" stroke="#7c8794" stroke-width="2" />
-                <!-- Blastomeres A1 & A2 (meridional split) -->
                 <ellipse cx="-44" cy="0" rx="16" ry="44" fill="#89b8e1" stroke="#467299" stroke-width="1.7" />
                 <text x="-44" y="5" fill="#1e293b" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">A1</text>
                 <ellipse cx="-14" cy="0" rx="15" ry="51" fill="#89b8e1" stroke="#467299" stroke-width="1.7" />
                 <text x="-14" y="5" fill="#1e293b" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">A2</text>
-                <!-- Dashed meridional plane -->
                 <line x1="-29" y1="-58" x2="-29" y2="58" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" />
-                <!-- Blastomere B preparing equatorial split -->
                 <path d="M 4 -54 C 46 -54, 62 -24, 62 0 C 62 24, 46 54, 4 54 C 0 34, 0 -34, 4 -54 Z" fill="#f5a569" stroke="#b86c33" stroke-width="1.8" />
                 <text x="34" y="-12" fill="#1e293b" font-family="Inter, sans-serif" font-size="15" font-weight="700" text-anchor="middle">B</text>
-                <!-- Dashed equatorial plane -->
                 <line x1="2" y1="2" x2="64" y2="2" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" />
               </g>
 
-              <!-- Arrow 3 -->
               <line x1="654" y1="112" x2="702" y2="112" stroke="#475569" stroke-width="2.2" marker-end="url(#stageArrow)" />
 
-              <!-- Stage 4: n = 4 -->
               <g transform="translate(795,112)">
                 <text x="0" y="-86" fill="#1e293b" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle">n = 4</text>
                 <circle cx="0" cy="0" r="72" fill="#e8ecef" stroke="#7c8794" stroke-width="2" />
-                <!-- A1 & A2 -->
                 <ellipse cx="-44" cy="0" rx="16" ry="44" fill="#89b8e1" stroke="#467299" stroke-width="1.7" />
                 <text x="-44" y="5" fill="#1e293b" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">A1</text>
                 <ellipse cx="-14" cy="0" rx="15" ry="51" fill="#89b8e1" stroke="#467299" stroke-width="1.7" />
                 <text x="-14" y="5" fill="#1e293b" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">A2</text>
                 <line x1="-29" y1="-58" x2="-29" y2="58" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" />
-                <!-- B1 & B2 (equatorial split) -->
                 <ellipse cx="32" cy="-26" rx="28" ry="23" fill="#f5a569" stroke="#b86c33" stroke-width="1.7" />
                 <text x="32" y="-21" fill="#1e293b" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle">B1</text>
                 <ellipse cx="32" cy="26" rx="28" ry="23" fill="#f5a569" stroke="#b86c33" stroke-width="1.7" />
@@ -533,26 +460,27 @@
                 <line x1="2" y1="0" x2="65" y2="0" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" />
               </g>
 
-              <!-- Legend -->
               <g transform="translate(86, 224)" font-family="Inter, sans-serif" font-size="12.5" fill="#334155">
                 <line x1="0" y1="0" x2="34" y2="0" stroke="#334155" stroke-width="2" stroke-dasharray="5 3" />
                 <text x="44" y="4">Plano de división</text>
-
                 <rect x="192" y="-8" width="16" height="16" rx="2" fill="#89b8e1" stroke="#467299" stroke-width="1.5" />
                 <text x="216" y="4">Linaje "blastómero A"</text>
-
                 <rect x="404" y="-8" width="16" height="16" rx="2" fill="#f5a569" stroke="#b86c33" stroke-width="1.5" />
                 <text x="428" y="4">Linaje "blastómero B"</text>
-
                 <circle cx="614" cy="0" r="8" fill="#e8ecef" stroke="#7c8794" stroke-width="1.8" />
                 <text x="630" y="4">Zona pelúcida</text>
               </g>
             </svg>
-            <span class="figure-zoom-hint">⤢ Ampliar figura</span>
           </div>
-          <figcaption>
-            <strong>Figura 2.</strong> Segmentación rotacional asincrónica en <em>Mus musculus</em>. Esquema de elaboración propia.
-          </figcaption>
+          <div class="figure-footer">
+            <figcaption>
+              <strong>Figura 2.</strong> Segmentación rotacional asincrónica en <em>Mus musculus</em>. Esquema de elaboración propia.
+            </figcaption>
+            <button type="button" class="figure-expand-btn" data-lightbox="figura-2">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/></svg>
+              Ampliar imagen
+            </button>
+          </div>
         </figure>
 
         <p>
@@ -671,67 +599,74 @@
       <!-- Referencias -->
       <section id="referencias">
         <h2>Referencias</h2>
-        <div class="references-header-bar" style="justify-content: flex-end;">
+        <div class="references-controls">
           <input type="search" id="refSearch" class="ref-search" placeholder="Filtrar referencias..." aria-label="Filtrar referencias" />
         </div>
 
         <ol class="references-list" id="referencesList">
-          <li class="ref-item" id="ref-alarcon-2022"><div>Alarcon, V. B., y Marikawa, Y. (2022). Trophectoderm formation: Regulation of morphogenesis and gene expressions by RHO, ROCK, cell polarity, and HIPPO signaling. <em>Reproduction</em>, 164(4), R75–R86. <a class="ref-doi-badge" href="https://doi.org/10.1530/rep-21-0478" target="_blank" rel="noopener noreferrer">DOI:10.1530/rep-21-0478 ↗</a></div></li>
-          <li class="ref-item" id="ref-aoki-2022"><div>Aoki, F. (2022). Zygotic gene activation in mice: Profile and regulation. <em>Journal of Reproduction and Development</em>, 68(2), 2021–129. <a class="ref-doi-badge" href="https://doi.org/10.1262/jrd.2021-129" target="_blank" rel="noopener noreferrer">DOI:10.1262/jrd.2021-129 ↗</a></div></li>
-          <li class="ref-item" id="ref-artus-2014"><div>Artus, J., y Chazaud, C. (2014). A close look at the mammalian blastocyst: Epiblast and primitive endoderm formation. <em>Cellular and Molecular Life Sciences</em>, 71(17), 3327–3338. <a class="ref-doi-badge" href="https://doi.org/10.1007/s00018-014-1630-3" target="_blank" rel="noopener noreferrer">DOI:10.1007/s00018-014-1630-3 ↗</a></div></li>
-          <li class="ref-item" id="ref-athanasouli-2025"><div>Athanasouli, P., Vanhessche, T., y Lluis, F. (2025). Divergent destinies: Insights into the molecular mechanisms underlying EPI and PE fate determination. <em>Life Science Alliance</em>, 8(3), e202403091. <a class="ref-doi-badge" href="https://doi.org/10.26508/lsa.202403091" target="_blank" rel="noopener noreferrer">DOI:10.26508/lsa.202403091 ↗</a></div></li>
-          <li class="ref-item" id="ref-bedzhov-2014-phil"><div>Bedzhov, I., Graham, S. J. L., Leung, C. Y., y Zernicka-Goetz, M. (2014). Developmental plasticity, cell fate specification and morphogenesis in the early mouse embryo. <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em>, 369(1657), 20130538. <a class="ref-doi-badge" href="https://doi.org/10.1098/rstb.2013.0538" target="_blank" rel="noopener noreferrer">DOI:10.1098/rstb.2013.0538 ↗</a></div></li>
-          <li class="ref-item" id="ref-bedzhov-2014-cell"><div>Bedzhov, I., y Zernicka-Goetz, M. (2014). Self-organizing properties of mouse pluripotent cells initiate morphogenesis upon implantation. <em>Cell</em>, 156(5), 1032–1044. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.cell.2014.01.023" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.cell.2014.01.023 ↗</a></div></li>
-          <li class="ref-item" id="ref-bianchi-2014"><div>Bianchi, E., Doe, B., Goulding, D., y Wright, G. J. (2014). Juno is the egg Izumo receptor and is essential for mammalian fertilization. <em>Nature</em>, 508(7497), 483–487. <a class="ref-doi-badge" href="https://doi.org/10.1038/nature13203" target="_blank" rel="noopener noreferrer">DOI:10.1038/nature13203 ↗</a></div></li>
-          <li class="ref-item" id="ref-burtscher-2009"><div>Burtscher, I., y Lickert, H. (2009). Foxa2 regulates polarity and epithelialization in the endoderm germ layer of the mouse embryo. <em>Development</em>, 136(6), 1029–1038. <a class="ref-doi-badge" href="https://doi.org/10.1242/dev.028415" target="_blank" rel="noopener noreferrer">DOI:10.1242/dev.028415 ↗</a></div></li>
-          <li class="ref-item" id="ref-chan-2019"><div>Chan, C. J., Costanzo, M., Ruiz-Herrero, T., Mönke, G., Petrie, R. J., Bergert, M., Diz-Muñoz, A., Mahadevan, L., y Hiiragi, T. (2019). Hydraulic control of mammalian embryo size and cell fate. <em>Nature</em>, 571(7763), 112–116. <a class="ref-doi-badge" href="https://doi.org/10.1038/s41586-019-1309-x" target="_blank" rel="noopener noreferrer">DOI:10.1038/s41586-019-1309-x ↗</a></div></li>
-          <li class="ref-item" id="ref-chowdhary-2022"><div>Chowdhary, S., y Hadjantonakis, A. (2022). Journey of the mouse primitive endoderm: From specification to maturation. <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em>, 377(1865), 20210252. <a class="ref-doi-badge" href="https://doi.org/10.1098/rstb.2021.0252" target="_blank" rel="noopener noreferrer">DOI:10.1098/rstb.2021.0252 ↗</a></div></li>
-          <li class="ref-item" id="ref-dai-2024"><div>Dai, P., Ma, C., Chen, C., Liang, M., Dong, S., Chen, H., y Zhang, X. (2024). Unlocking genetic mysteries during the epic sperm journey toward fertilization: Further expanding Cre mouse lines. <em>Biomolecules</em>, 14(5), 529. <a class="ref-doi-badge" href="https://doi.org/10.3390/biom14050529" target="_blank" rel="noopener noreferrer">DOI:10.3390/biom14050529 ↗</a></div></li>
-          <li class="ref-item" id="ref-fierro-2013"><div>Fierro-González, J. C., White, M. D., Silva, J. C., y Plachta, N. (2013). Cadherin-dependent filopodia control preimplantation embryo compaction. <em>Nature Cell Biology</em>, 15(12), 1424–1433. <a class="ref-doi-badge" href="https://doi.org/10.1038/ncb2875" target="_blank" rel="noopener noreferrer">DOI:10.1038/ncb2875 ↗</a></div></li>
+          <li class="ref-item" id="ref-alarcon-2022"><div>Alarcon, V. B., y Marikawa, Y. (2022). Trophectoderm formation: Regulation of morphogenesis and gene expressions by RHO, ROCK, cell polarity, and HIPPO signaling. <em>Reproduction</em>, 164(4), R75–R86. <span class="ref-links"><a href="https://doi.org/10.1530/rep-21-0478" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-aoki-2022"><div>Aoki, F. (2022). Zygotic gene activation in mice: Profile and regulation. <em>Journal of Reproduction and Development</em>, 68(2), 2021–129. <span class="ref-links"><a href="https://doi.org/10.1262/jrd.2021-129" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-artus-2014"><div>Artus, J., y Chazaud, C. (2014). A close look at the mammalian blastocyst: Epiblast and primitive endoderm formation. <em>Cellular and Molecular Life Sciences</em>, 71(17), 3327–3338. <span class="ref-links"><a href="https://doi.org/10.1007/s00018-014-1630-3" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-athanasouli-2025"><div>Athanasouli, P., Vanhessche, T., y Lluis, F. (2025). Divergent destinies: Insights into the molecular mechanisms underlying EPI and PE fate determination. <em>Life Science Alliance</em>, 8(3), e202403091. <span class="ref-links"><a href="https://doi.org/10.26508/lsa.202403091" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-bedzhov-2014-phil"><div>Bedzhov, I., Graham, S. J. L., Leung, C. Y., y Zernicka-Goetz, M. (2014). Developmental plasticity, cell fate specification and morphogenesis in the early mouse embryo. <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em>, 369(1657), 20130538. <span class="ref-links"><a href="https://doi.org/10.1098/rstb.2013.0538" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-bedzhov-2014-cell"><div>Bedzhov, I., y Zernicka-Goetz, M. (2014). Self-organizing properties of mouse pluripotent cells initiate morphogenesis upon implantation. <em>Cell</em>, 156(5), 1032–1044. <span class="ref-links"><a href="https://doi.org/10.1016/j.cell.2014.01.023" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-bianchi-2014"><div>Bianchi, E., Doe, B., Goulding, D., y Wright, G. J. (2014). Juno is the egg Izumo receptor and is essential for mammalian fertilization. <em>Nature</em>, 508(7497), 483–487. <span class="ref-links"><a href="https://doi.org/10.1038/nature13203" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-burtscher-2009"><div>Burtscher, I., y Lickert, H. (2009). Foxa2 regulates polarity and epithelialization in the endoderm germ layer of the mouse embryo. <em>Development</em>, 136(6), 1029–1038. <span class="ref-links"><a href="https://doi.org/10.1242/dev.028415" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-chan-2019"><div>Chan, C. J., Costanzo, M., Ruiz-Herrero, T., Mönke, G., Petrie, R. J., Bergert, M., Diz-Muñoz, A., Mahadevan, L., y Hiiragi, T. (2019). Hydraulic control of mammalian embryo size and cell fate. <em>Nature</em>, 571(7763), 112–116. <span class="ref-links"><a href="https://doi.org/10.1038/s41586-019-1309-x" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-chowdhary-2022"><div>Chowdhary, S., y Hadjantonakis, A. (2022). Journey of the mouse primitive endoderm: From specification to maturation. <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em>, 377(1865), 20210252. <span class="ref-links"><a href="https://doi.org/10.1098/rstb.2021.0252" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-dai-2024"><div>Dai, P., Ma, C., Chen, C., Liang, M., Dong, S., Chen, H., y Zhang, X. (2024). Unlocking genetic mysteries during the epic sperm journey toward fertilization: Further expanding Cre mouse lines. <em>Biomolecules</em>, 14(5), 529. <span class="ref-links"><a href="https://doi.org/10.3390/biom14050529" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-fierro-2013"><div>Fierro-González, J. C., White, M. D., Silva, J. C., y Plachta, N. (2013). Cadherin-dependent filopodia control preimplantation embryo compaction. <em>Nature Cell Biology</em>, 15(12), 1424–1433. <span class="ref-links"><a href="https://doi.org/10.1038/ncb2875" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
           <li class="ref-item" id="ref-gilbert-2020"><div>Gilbert, S. F., y Barresi, M. J. F. (2020). <em>Developmental biology</em>. Oxford University Press. ISBN: 978-1-60535-822-2</div></li>
-          <li class="ref-item" id="ref-herrero-2005"><div>Herrero, M. B., Mandal, A., Digilio, L. C., Coonrod, S. A., Maier, B., y Herr, J. C. (2005). Mouse SLLP1, a sperm lysozyme-like protein involved in sperm-egg binding and fertilization. <em>Developmental Biology</em>, 284(1), 126–142. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.ydbio.2005.05.008" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.ydbio.2005.05.008 ↗</a></div></li>
-          <li class="ref-item" id="ref-hiramatsu-2013"><div>Hiramatsu, R., Matsuoka, T., Kimura-Yoshida, C., Han, S.-W., Mochida, K., Adachi, T., Takayama, S., y Matsuo, I. (2013). External mechanical cues trigger the establishment of the anterior-posterior axis in early mouse embryos. <em>Developmental Cell</em>, 27(2), 131–144. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.devcel.2013.09.026" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.devcel.2013.09.026 ↗</a></div></li>
-          <li class="ref-item" id="ref-huang-2024"><div>Huang, H., Gao, S., y Bao, M. (2024). Exploring mechanical forces shaping self-organization and morphogenesis during early embryo development. <em>Annual Review of Cell and Developmental Biology</em>, 40(1), 75–96. <a class="ref-doi-badge" href="https://doi.org/10.1146/annurev-cellbio-120123-105748" target="_blank" rel="noopener noreferrer">DOI:10.1146/annurev-cellbio-120123-105748 ↗</a></div></li>
-          <li class="ref-item" id="ref-james-2020"><div>James, E. R., Carrell, D. T., Aston, K. I., Jenkins, T. G., Yeste, M., y Salas-Huetos, A. (2020). The role of the epididymis and the contribution of epididymosomes to mammalian reproduction. <em>International Journal of Molecular Sciences</em>, 21(15), 5377. <a class="ref-doi-badge" href="https://doi.org/10.3390/ijms21155377" target="_blank" rel="noopener noreferrer">DOI:10.3390/ijms21155377 ↗</a></div></li>
-          <li class="ref-item" id="ref-jin-2011"><div>Jin, M., Fujiwara, E., Kakiuchi, Y., Okabe, M., Satouh, Y., Baba, S. A., Chiba, K., y Hirohashi, N. (2011). Most fertilizing mouse spermatozoa begin their acrosome reaction before contact with the zona pellucida during in vitro fertilization. <em>Proceedings of the National Academy of Sciences of the United States of America</em>, 108(12), 4892–4896. <a class="ref-doi-badge" href="https://doi.org/10.1073/pnas.1018202108" target="_blank" rel="noopener noreferrer">DOI:10.1073/pnas.1018202108 ↗</a></div></li>
-          <li class="ref-item" id="ref-kojima-2025"><div>Kojima, M. L., Hoppe, C., y Giraldez, A. J. (2025). The maternal-to-zygotic transition: Reprogramming of the cytoplasm and nucleus. <em>Nature Reviews Genetics</em>, 26(4), 245–267. <a class="ref-doi-badge" href="https://doi.org/10.1038/s41576-024-00792-0" target="_blank" rel="noopener noreferrer">DOI:10.1038/s41576-024-00792-0 ↗</a></div></li>
-          <li class="ref-item" id="ref-kwon-2008"><div>Kwon, G. S., Viotti, M., y Hadjantonakis, A.-K. (2008). The endoderm of the mouse embryo arises by dynamic widespread intercalation of embryonic and extraembryonic lineages. <em>Developmental Cell</em>, 15(4), 509–520. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.devcel.2008.07.017" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.devcel.2008.07.017 ↗</a></div></li>
-          <li class="ref-item" id="ref-laspina-2016"><div>La Spina, F. A., Puga Molina, L. C., Romarowski, A., Vitale, A. M., Falzone, T. L., Krapf, D., Hirohashi, N., y Buffone, M. G. (2016). Mouse sperm begin to undergo acrosomal exocytosis in the upper isthmus of the oviduct. <em>Developmental Biology</em>, 411(2), 172–182. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.ydbio.2016.02.006" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.ydbio.2016.02.006 ↗</a></div></li>
-          <li class="ref-item" id="ref-litscher-1996"><div>Litscher, E. S., y Wassarman, P. M. (1996). Characterization of mouse ZP3-derived glycopeptide, gp55, that exhibits sperm receptor and acrosome reaction-inducing activity in vitro. <em>Biochemistry</em>, 35(13), 3980–3985. <a class="ref-doi-badge" href="https://doi.org/10.1021/bi952722m" target="_blank" rel="noopener noreferrer">DOI:10.1021/bi952722m ↗</a></div></li>
-          <li class="ref-item" id="ref-maitre-2015"><div>Maître, J.-L., Niwayama, R., Turlier, H., Nédélec, F., y Hiiragi, T. (2015). Pulsatile cell-autonomous contractility drives compaction in the mouse embryo. <em>Nature Cell Biology</em>, 17(7), 849–855. <a class="ref-doi-badge" href="https://doi.org/10.1038/ncb3185" target="_blank" rel="noopener noreferrer">DOI:10.1038/ncb3185 ↗</a></div></li>
-          <li class="ref-item" id="ref-maitre-2016"><div>Maître, J.-L., Turlier, H., Illukkumbura, R., Eismann, B., Niwayama, R., Nédélec, F., y Hiiragi, T. (2016). Asymmetric division of contractile domains couples cell positioning and fate specification. <em>Nature</em>, 536(7616), 344–348. <a class="ref-doi-badge" href="https://doi.org/10.1038/nature18958" target="_blank" rel="noopener noreferrer">DOI:10.1038/nature18958 ↗</a></div></li>
-          <li class="ref-item" id="ref-manjon-2025"><div>Manjon, A. A., Verón, G. L., Vitale, R., Stegmayer, G., Gonzalez Echeverria-Raffo, F., Lane, L., y Vazquez-Levin, M. H. (2025). PRSS38 is a novel sperm serine protease involved in human and mouse fertilization. <em>International Journal of Molecular Sciences</em>, 26(23), 11680. <a class="ref-doi-badge" href="https://doi.org/10.3390/ijms262311680" target="_blank" rel="noopener noreferrer">DOI:10.3390/ijms262311680 ↗</a></div></li>
+          <li class="ref-item" id="ref-herrero-2005"><div>Herrero, M. B., Mandal, A., Digilio, L. C., Coonrod, S. A., Maier, B., y Herr, J. C. (2005). Mouse SLLP1, a sperm lysozyme-like protein involved in sperm-egg binding and fertilization. <em>Developmental Biology</em>, 284(1), 126–142. <span class="ref-links"><a href="https://doi.org/10.1016/j.ydbio.2005.05.008" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-hiramatsu-2013"><div>Hiramatsu, R., Matsuoka, T., Kimura-Yoshida, C., Han, S.-W., Mochida, K., Adachi, T., Takayama, S., y Matsuo, I. (2013). External mechanical cues trigger the establishment of the anterior-posterior axis in early mouse embryos. <em>Developmental Cell</em>, 27(2), 131–144. <span class="ref-links"><a href="https://doi.org/10.1016/j.devcel.2013.09.026" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-huang-2024"><div>Huang, H., Gao, S., y Bao, M. (2024). Exploring mechanical forces shaping self-organization and morphogenesis during early embryo development. <em>Annual Review of Cell and Developmental Biology</em>, 40(1), 75–96. <span class="ref-links"><a href="https://doi.org/10.1146/annurev-cellbio-120123-105748" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-james-2020"><div>James, E. R., Carrell, D. T., Aston, K. I., Jenkins, T. G., Yeste, M., y Salas-Huetos, A. (2020). The role of the epididymis and the contribution of epididymosomes to mammalian reproduction. <em>International Journal of Molecular Sciences</em>, 21(15), 5377. <span class="ref-links"><a href="https://doi.org/10.3390/ijms21155377" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-jin-2011"><div>Jin, M., Fujiwara, E., Kakiuchi, Y., Okabe, M., Satouh, Y., Baba, S. A., Chiba, K., y Hirohashi, N. (2011). Most fertilizing mouse spermatozoa begin their acrosome reaction before contact with the zona pellucida during in vitro fertilization. <em>Proceedings of the National Academy of Sciences of the United States of America</em>, 108(12), 4892–4896. <span class="ref-links"><a href="https://doi.org/10.1073/pnas.1018202108" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-kojima-2025"><div>Kojima, M. L., Hoppe, C., y Giraldez, A. J. (2025). The maternal-to-zygotic transition: Reprogramming of the cytoplasm and nucleus. <em>Nature Reviews Genetics</em>, 26(4), 245–267. <span class="ref-links"><a href="https://doi.org/10.1038/s41576-024-00792-0" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-kwon-2008"><div>Kwon, G. S., Viotti, M., y Hadjantonakis, A.-K. (2008). The endoderm of the mouse embryo arises by dynamic widespread intercalation of embryonic and extraembryonic lineages. <em>Developmental Cell</em>, 15(4), 509–520. <span class="ref-links"><a href="https://doi.org/10.1016/j.devcel.2008.07.017" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-laspina-2016"><div>La Spina, F. A., Puga Molina, L. C., Romarowski, A., Vitale, A. M., Falzone, T. L., Krapf, D., Hirohashi, N., y Buffone, M. G. (2016). Mouse sperm begin to undergo acrosomal exocytosis in the upper isthmus of the oviduct. <em>Developmental Biology</em>, 411(2), 172–182. <span class="ref-links"><a href="https://doi.org/10.1016/j.ydbio.2016.02.006" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-litscher-1996"><div>Litscher, E. S., y Wassarman, P. M. (1996). Characterization of mouse ZP3-derived glycopeptide, gp55, that exhibits sperm receptor and acrosome reaction-inducing activity in vitro. <em>Biochemistry</em>, 35(13), 3980–3985. <span class="ref-links"><a href="https://doi.org/10.1021/bi952722m" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-maitre-2015"><div>Maître, J.-L., Niwayama, R., Turlier, H., Nédélec, F., y Hiiragi, T. (2015). Pulsatile cell-autonomous contractility drives compaction in the mouse embryo. <em>Nature Cell Biology</em>, 17(7), 849–855. <span class="ref-links"><a href="https://doi.org/10.1038/ncb3185" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-maitre-2016"><div>Maître, J.-L., Turlier, H., Illukkumbura, R., Eismann, B., Niwayama, R., Nédélec, F., y Hiiragi, T. (2016). Asymmetric division of contractile domains couples cell positioning and fate specification. <em>Nature</em>, 536(7616), 344–348. <span class="ref-links"><a href="https://doi.org/10.1038/nature18958" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-manjon-2025"><div>Manjon, A. A., Verón, G. L., Vitale, R., Stegmayer, G., Gonzalez Echeverria-Raffo, F., Lane, L., y Vazquez-Levin, M. H. (2025). PRSS38 is a novel sperm serine protease involved in human and mouse fertilization. <em>International Journal of Molecular Sciences</em>, 26(23), 11680. <span class="ref-links"><a href="https://doi.org/10.3390/ijms262311680" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
           <li class="ref-item" id="ref-morriss-2024"><div>Morriss-Kay, G., y Srinivas, S. (Eds.). (2024). <em>Kaufman's atlas of mouse development supplement: With coronal sections</em> (2.ª ed.). Academic Press. ISBN: 978-0-443-23739-3</div></li>
-          <li class="ref-item" id="ref-myles-1997"><div>Myles, D. G., y Primakoff, P. (1997). Why did the sperm cross the cumulus? To get to the oocyte. Functions of the sperm surface proteins PH-20 and fertilin in arriving at, and fusing with, the egg. <em>Biology of Reproduction</em>, 56(2), 320–327. <a class="ref-doi-badge" href="https://doi.org/10.1095/biolreprod56.2.320" target="_blank" rel="noopener noreferrer">DOI:10.1095/biolreprod56.2.320 ↗</a></div></li>
-          <li class="ref-item" id="ref-pereira-2011"><div>Pereira, P. N. G., Dobreva, M. P., Graham, L., Huylebroeck, D., Lawson, K. A., y Zwijsen, A. (2011). Amnion formation in the mouse embryo: The single amniochorionic fold model. <em>BMC Developmental Biology</em>, 11, 48. <a class="ref-doi-badge" href="https://doi.org/10.1186/1471-213X-11-48" target="_blank" rel="noopener noreferrer">DOI:10.1186/1471-213X-11-48 ↗</a></div></li>
-          <li class="ref-item" id="ref-ryan-2019"><div>Ryan, A. Q., Chan, C. J., Graner, F., y Hiiragi, T. (2019). Lumen expansion facilitates epiblast-primitive endoderm fate specification during mouse blastocyst formation. <em>Developmental Cell</em>, 51(6), 684–697.e4. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.devcel.2019.10.011" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.devcel.2019.10.011 ↗</a></div></li>
-          <li class="ref-item" id="ref-scheffler-2021"><div>Scheffler, K., Uraji, J., Jentoft, I., Cavazza, T., Mönnich, E., Mogessie, B., y Schuh, M. (2021). Two mechanisms drive pronuclear migration in mouse zygotes. <em>Nature Communications</em>, 12(1), 841. <a class="ref-doi-badge" href="https://doi.org/10.1038/s41467-021-21020-x" target="_blank" rel="noopener noreferrer">DOI:10.1038/s41467-021-21020-x ↗</a></div></li>
-          <li class="ref-item" id="ref-siu-2021"><div>Siu, K. K., Serrão, V. H. B., Ziyyat, A., y Lee, J. E. (2021). The cell biology of fertilization: Gamete attachment and fusion. <em>The Journal of Cell Biology</em>, 220(10), e202102146. <a class="ref-doi-badge" href="https://doi.org/10.1083/jcb.202102146" target="_blank" rel="noopener noreferrer">DOI:10.1083/jcb.202102146 ↗</a></div></li>
-          <li class="ref-item" id="ref-skory-2026"><div>Skory, R. M., Domingo-Muelas, A., Declercq, S., Vandenberghe, W., Tetlak, P., Hernandez, B., Stoop, D., Conine, C. C., Biro, M., Heindryckx, B., y Plachta, N. (2026). Live imaging captures the events immediately following fertilization. <em>Developmental Cell</em>, 61(8), 1620–1633.e4. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.devcel.2026.06.015" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.devcel.2026.06.015 ↗</a></div></li>
-          <li class="ref-item" id="ref-solter-2002"><div>Solter, D., de Vries, W. N., Evsikov, A. V., Peaston, A. E., Chen, F. H., y Knowles, B. B. (2002). Fertilization and activation of the embryonic genome. En J. Rossant y P. P. L. Tam (Eds.), <em>Mouse development</em> (pp. 5–19). Academic Press. <a class="ref-doi-badge" href="https://doi.org/10.1016/B978-012597951-1/50003-2" target="_blank" rel="noopener noreferrer">DOI:10.1016/B978-012597951-1/50003-2 ↗</a></div></li>
-          <li class="ref-item" id="ref-stival-2018"><div>Stival, C., Ritagliati, C., Xu, X., Gervasi, M. G., Luque, G. M., Baró Graf, C., De la Vega-Beltrán, J. L., Torres, N., Darszon, A., Krapf, D., Buffone, M. G., Visconti, P. E., y Krapf, D. (2018). Disruption of protein kinase A localization induces acrosomal exocytosis in capacitated mouse sperm. <em>The Journal of Biological Chemistry</em>, 293(24), 9435–9447. <a class="ref-doi-badge" href="https://doi.org/10.1074/jbc.RA118.002286" target="_blank" rel="noopener noreferrer">DOI:10.1074/jbc.RA118.002286 ↗</a></div></li>
-          <li class="ref-item" id="ref-tarkowski-1959"><div>Tarkowski, A. K. (1959). Experiments on the development of isolated blastomeres of mouse eggs. <em>Nature</em>, 184(4695), 1286–1287. <a class="ref-doi-badge" href="https://doi.org/10.1038/1841286a0" target="_blank" rel="noopener noreferrer">DOI:10.1038/1841286a0 ↗</a></div></li>
-          <li class="ref-item" id="ref-unsw-2026"><div>University of New South Wales. (2026). <em>Mouse development</em>. UNSW Embryology. Recuperado el 16 de diciembre de 2026, de <a class="ref-doi-badge" href="https://embryology.med.unsw.edu.au/embryology/index.php/Mouse_Development#Oocyte_Development" target="_blank" rel="noopener noreferrer">embryology.med.unsw.edu.au ↗</a></div></li>
-          <li class="ref-item" id="ref-wassarman-2018"><div>Wassarman, P. M., y Litscher, E. S. (2018). The mouse egg's zona pellucida. <em>Current Topics in Developmental Biology</em>, 130, 331–356. <a class="ref-doi-badge" href="https://doi.org/10.1016/bs.ctdb.2018.01.003" target="_blank" rel="noopener noreferrer">DOI:10.1016/bs.ctdb.2018.01.003 ↗</a></div></li>
-          <li class="ref-item" id="ref-wen-2025"><div>Wen, D., y Wang, J. (2025). Totipotency or plenipotency: Rethinking stem cell bipotentiality. <em>Current Opinion in Genetics &amp; Development</em>, 92, 102342. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.gde.2025.102342" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.gde.2025.102342 ↗</a></div></li>
-          <li class="ref-item" id="ref-white-2018"><div>White, M. D., Zenker, J., Bissiere, S., y Plachta, N. (2018). Instructions for assembling the early mammalian embryo. <em>Developmental Cell</em>, 45(6), 667–679. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.devcel.2018.05.013" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.devcel.2018.05.013 ↗</a></div></li>
-          <li class="ref-item" id="ref-wu-2026"><div>Wu, T., y Wang, L. (2026). Uncovering mammalian fertilization dynamics. <em>Developmental Cell</em>, 61(8), 1591–1592. <a class="ref-doi-badge" href="https://doi.org/10.1016/j.devcel.2026.07.004" target="_blank" rel="noopener noreferrer">DOI:10.1016/j.devcel.2026.07.004 ↗</a></div></li>
-          <li class="ref-item" id="ref-wylie-2002"><div>Wylie, C., y Anderson, R. (2002). Germ cells. En J. Rossant y P. P. L. Tam (Eds.), <em>Mouse development</em> (pp. 181–190). Academic Press. <a class="ref-doi-badge" href="https://doi.org/10.1016/B978-012597951-1/50012-3" target="_blank" rel="noopener noreferrer">DOI:10.1016/B978-012597951-1/50012-3 ↗</a></div></li>
-          <li class="ref-item" id="ref-xu-2021"><div>Xu, R., Li, C., Liu, X., y Gao, S. (2021). Insights into epigenetic patterns in mammalian early embryos. <em>Protein &amp; Cell</em>, 12(1), 7–28. <a class="ref-doi-badge" href="https://doi.org/10.1007/s13238-020-00757-z" target="_blank" rel="noopener noreferrer">DOI:10.1007/s13238-020-00757-z ↗</a></div></li>
-          <li class="ref-item" id="ref-yang-2025"><div>Yang, H. (2025). Spatiotemporal frameworks of morphogenesis and cell lineage specification in pre- and peri-implantation mammalian embryogenesis: Insights and knowledge gaps from mouse embryo. <em>Biology</em>, 14(11), 1596. <a class="ref-doi-badge" href="https://doi.org/10.3390/biology14111596" target="_blank" rel="noopener noreferrer">DOI:10.3390/biology14111596 ↗</a></div></li>
-          <li class="ref-item" id="ref-young-2015"><div>Young, S. A., Aitken, J., y Baker, M. A. (2015). Phosphorylation of Izumo1 and its role in male infertility. <em>Asian Journal of Andrology</em>, 17(5), 708–710. <a class="ref-doi-badge" href="https://doi.org/10.4103/1008-682X.156119" target="_blank" rel="noopener noreferrer">DOI:10.4103/1008-682X.156119 ↗</a></div></li>
-          <li class="ref-item" id="ref-zalazar-2020"><div>Zalazar, L., Stival, C., Nicolli, A. R., De Blas, G. A., Krapf, D., y Cesari, A. (2020). Male decapacitation factor SPINK3 blocks membrane hyperpolarization and calcium entry in mouse sperm. <em>Frontiers in Cell and Developmental Biology</em>, 8, 575126. <a class="ref-doi-badge" href="https://doi.org/10.3389/fcell.2020.575126" target="_blank" rel="noopener noreferrer">DOI:10.3389/fcell.2020.575126 ↗</a></div></li>
-          <li class="ref-item" id="ref-zhang-2021"><div>Zhang, Y., Wang, Y., Feng, X., Zhang, S., Xu, X., Li, L., Niu, S., Bo, Y., Wang, C., Li, Z., Xia, G., y Zhang, H. (2021). Oocyte-derived microvilli control female fertility by optimizing ovarian follicle selection in mice. <em>Nature Communications</em>, 12(1), 2523. <a class="ref-doi-badge" href="https://doi.org/10.1038/s41467-021-22829-2" target="_blank" rel="noopener noreferrer">DOI:10.1038/s41467-021-22829-2 ↗</a></div></li>
+          <li class="ref-item" id="ref-myles-1997"><div>Myles, D. G., y Primakoff, P. (1997). Why did the sperm cross the cumulus? To get to the oocyte. Functions of the sperm surface proteins PH-20 and fertilin in arriving at, and fusing with, the egg. <em>Biology of Reproduction</em>, 56(2), 320–327. <span class="ref-links"><a href="https://doi.org/10.1095/biolreprod56.2.320" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-pereira-2011"><div>Pereira, P. N. G., Dobreva, M. P., Graham, L., Huylebroeck, D., Lawson, K. A., y Zwijsen, A. (2011). Amnion formation in the mouse embryo: The single amniochorionic fold model. <em>BMC Developmental Biology</em>, 11, 48. <span class="ref-links"><a href="https://doi.org/10.1186/1471-213X-11-48" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-ryan-2019"><div>Ryan, A. Q., Chan, C. J., Graner, F., y Hiiragi, T. (2019). Lumen expansion facilitates epiblast-primitive endoderm fate specification during mouse blastocyst formation. <em>Developmental Cell</em>, 51(6), 684–697.e4. <span class="ref-links"><a href="https://doi.org/10.1016/j.devcel.2019.10.011" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-scheffler-2021"><div>Scheffler, K., Uraji, J., Jentoft, I., Cavazza, T., Mönnich, E., Mogessie, B., y Schuh, M. (2021). Two mechanisms drive pronuclear migration in mouse zygotes. <em>Nature Communications</em>, 12(1), 841. <span class="ref-links"><a href="https://doi.org/10.1038/s41467-021-21020-x" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-siu-2021"><div>Siu, K. K., Serrão, V. H. B., Ziyyat, A., y Lee, J. E. (2021). The cell biology of fertilization: Gamete attachment and fusion. <em>The Journal of Cell Biology</em>, 220(10), e202102146. <span class="ref-links"><a href="https://doi.org/10.1083/jcb.202102146" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-skory-2026"><div>Skory, R. M., Domingo-Muelas, A., Declercq, S., Vandenberghe, W., Tetlak, P., Hernandez, B., Stoop, D., Conine, C. C., Biro, M., Heindryckx, B., y Plachta, N. (2026). Live imaging captures the events immediately following fertilization. <em>Developmental Cell</em>, 61(8), 1620–1633.e4. <span class="ref-links"><a href="https://doi.org/10.1016/j.devcel.2026.06.015" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-solter-2002"><div>Solter, D., de Vries, W. N., Evsikov, A. V., Peaston, A. E., Chen, F. H., y Knowles, B. B. (2002). Fertilization and activation of the embryonic genome. En J. Rossant y P. P. L. Tam (Eds.), <em>Mouse development</em> (pp. 5–19). Academic Press. <span class="ref-links"><a href="https://doi.org/10.1016/B978-012597951-1/50003-2" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-stival-2018"><div>Stival, C., Ritagliati, C., Xu, X., Gervasi, M. G., Luque, G. M., Baró Graf, C., De la Vega-Beltrán, J. L., Torres, N., Darszon, A., Krapf, D., Buffone, M. G., Visconti, P. E., y Krapf, D. (2018). Disruption of protein kinase A localization induces acrosomal exocytosis in capacitated mouse sperm. <em>The Journal of Biological Chemistry</em>, 293(24), 9435–9447. <span class="ref-links"><a href="https://doi.org/10.1074/jbc.RA118.002286" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-tarkowski-1959"><div>Tarkowski, A. K. (1959). Experiments on the development of isolated blastomeres of mouse eggs. <em>Nature</em>, 184(4695), 1286–1287. <span class="ref-links"><a href="https://doi.org/10.1038/1841286a0" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-unsw-2026"><div>University of New South Wales. (2026). <em>Mouse development</em>. UNSW Embryology. Recuperado el 16 de diciembre de 2026. <span class="ref-links"><a href="https://embryology.med.unsw.edu.au/embryology/index.php/Mouse_Development#Oocyte_Development" target="_blank" rel="noopener noreferrer">Enlace</a></span></div></li>
+          <li class="ref-item" id="ref-wassarman-2018"><div>Wassarman, P. M., y Litscher, E. S. (2018). The mouse egg's zona pellucida. <em>Current Topics in Developmental Biology</em>, 130, 331–356. <span class="ref-links"><a href="https://doi.org/10.1016/bs.ctdb.2018.01.003" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-wen-2025"><div>Wen, D., y Wang, J. (2025). Totipotency or plenipotency: Rethinking stem cell bipotentiality. <em>Current Opinion in Genetics &amp; Development</em>, 92, 102342. <span class="ref-links"><a href="https://doi.org/10.1016/j.gde.2025.102342" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-white-2018"><div>White, M. D., Zenker, J., Bissiere, S., y Plachta, N. (2018). Instructions for assembling the early mammalian embryo. <em>Developmental Cell</em>, 45(6), 667–679. <span class="ref-links"><a href="https://doi.org/10.1016/j.devcel.2018.05.013" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-wu-2026"><div>Wu, T., y Wang, L. (2026). Uncovering mammalian fertilization dynamics. <em>Developmental Cell</em>, 61(8), 1591–1592. <span class="ref-links"><a href="https://doi.org/10.1016/j.devcel.2026.07.004" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-wylie-2002"><div>Wylie, C., y Anderson, R. (2002). Germ cells. En J. Rossant y P. P. L. Tam (Eds.), <em>Mouse development</em> (pp. 181–190). Academic Press. <span class="ref-links"><a href="https://doi.org/10.1016/B978-012597951-1/50012-3" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-xu-2021"><div>Xu, R., Li, C., Liu, X., y Gao, S. (2021). Insights into epigenetic patterns in mammalian early embryos. <em>Protein &amp; Cell</em>, 12(1), 7–28. <span class="ref-links"><a href="https://doi.org/10.1007/s13238-020-00757-z" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-yang-2025"><div>Yang, H. (2025). Spatiotemporal frameworks of morphogenesis and cell lineage specification in pre- and peri-implantation mammalian embryogenesis: Insights and knowledge gaps from mouse embryo. <em>Biology</em>, 14(11), 1596. <span class="ref-links"><a href="https://doi.org/10.3390/biology14111596" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-young-2015"><div>Young, S. A., Aitken, J., y Baker, M. A. (2015). Phosphorylation of Izumo1 and its role in male infertility. <em>Asian Journal of Andrology</em>, 17(5), 708–710. <span class="ref-links"><a href="https://doi.org/10.4103/1008-682X.156119" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-zalazar-2020"><div>Zalazar, L., Stival, C., Nicolli, A. R., De Blas, G. A., Krapf, D., y Cesari, A. (2020). Male decapacitation factor SPINK3 blocks membrane hyperpolarization and calcium entry in mouse sperm. <em>Frontiers in Cell and Developmental Biology</em>, 8, 575126. <span class="ref-links"><a href="https://doi.org/10.3389/fcell.2020.575126" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
+          <li class="ref-item" id="ref-zhang-2021"><div>Zhang, Y., Wang, Y., Feng, X., Zhang, S., Xu, X., Li, L., Niu, S., Bo, Y., Wang, C., Li, Z., Xia, G., y Zhang, H. (2021). Oocyte-derived microvilli control female fertility by optimizing ovarian follicle selection in mice. <em>Nature Communications</em>, 12(1), 2523. <span class="ref-links"><a href="https://doi.org/10.1038/s41467-021-22829-2" target="_blank" rel="noopener noreferrer">DOI</a></span></div></li>
         </ol>
       </section>
     </main>
 
-    <!-- Sticky Editorial Sidebar -->
-    <aside class="article-sidebar" aria-label="Navegación y herramientas del artículo">
-      <div class="sidebar-card">
-        <h2 class="sidebar-card-title">Secciones</h2>
-        <nav aria-label="Índice de secciones">
-          <ul class="toc-list" id="tocList">
+    <!-- Right Sticky Rail (Nature-style) -->
+    <aside class="article-rail" aria-label="Herramientas del artículo">
+      <a href="Desarrollo-embrionario-Mus-musculus.pdf" download="Desarrollo-embrionario-Mus-musculus.pdf" class="download-pdf-btn" id="downloadPdfBtn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/>
+        </svg>
+        Descargar PDF
+      </a>
+
+      <div class="rail-block">
+        <h2 class="rail-heading">Secciones</h2>
+        <nav aria-label="Índice del artículo">
+          <ul class="toc-list">
             <li><a class="toc-link active" href="#resumen">Resumen</a></li>
             <li><a class="toc-link" href="#introduccion">Introducción</a></li>
             <li>
@@ -746,9 +681,9 @@
             <li>
               <a class="toc-link" href="#blastulacion">Blastulación</a>
               <ul class="toc-sub">
-                <li><a class="toc-link" href="#primera-decision">Primera decisión de linaje: trofectodermo frente a masa celular interna</a></li>
+                <li><a class="toc-link" href="#primera-decision">Primera decisión de linaje</a></li>
                 <li><a class="toc-link" href="#cavitacion">Cavitación y formación del blastocele</a></li>
-                <li><a class="toc-link" href="#segunda-decision">Segunda decisión de linaje: epiblasto frente a endodermo primitivo</a></li>
+                <li><a class="toc-link" href="#segunda-decision">Segunda decisión de linaje</a></li>
                 <li><a class="toc-link" href="#eclosion-implantacion">Eclosión, implantación y cilindro embrionario</a></li>
               </ul>
             </li>
@@ -771,54 +706,63 @@
         </nav>
       </div>
 
-      <div class="sidebar-card">
-        <h2 class="sidebar-card-title">Figuras</h2>
-        <div class="sidebar-figures">
-          <a href="#figura-1" class="sidebar-fig-link">
-            <span><strong>Figura 1</strong></span>
-            <span>↗</span>
-          </a>
-          <a href="#figura-2" class="sidebar-fig-link">
-            <span><strong>Figura 2</strong></span>
-            <span>↗</span>
-          </a>
+      <div class="rail-block">
+        <h2 class="rail-heading">Figuras</h2>
+        <ul class="rail-figures">
+          <li><a href="#figura-1">Figura 1</a></li>
+          <li><a href="#figura-2">Figura 2</a></li>
+        </ul>
+      </div>
+
+      <div class="rail-block">
+        <h2 class="rail-heading">Información del artículo</h2>
+        <dl class="rail-info-list">
+          <dt>Recibido</dt>
+          <dd>4 de octubre de 2026</dd>
+          <dt>Aceptado</dt>
+          <dd>30 de diciembre de 2026</dd>
+          <dt>Publicado online</dt>
+          <dd>7 de enero de 2027</dd>
+          <dt>DOI</dt>
+          <dd class="doi-mono" id="articleDoi">https://doi.org/10.1038/7453253385013</dd>
+        </dl>
+        <div class="rail-actions">
+          <button type="button" class="text-action-btn" data-open-cite style="text-align: left;">Citar este artículo</button>
+          <button type="button" class="text-action-btn" id="copyLinkBtn" style="text-align: left;">Copiar enlace</button>
         </div>
       </div>
     </aside>
   </div>
 
+  <!-- Footer -->
   <footer class="journal-footer">
     <div class="footer-inner">
-      <div>
-        <strong style="color: var(--text);">Developmental Nature</strong>
-      </div>
-      <div>
-        Biología del Desarrollo
-      </div>
+      <span class="footer-brand">Developmental Nature</span>
+      <span>Biología del Desarrollo</span>
     </div>
   </footer>
 
-  <!-- Interactive Citation Popover -->
-  <div class="cite-popover" id="citePopover" role="dialog" aria-label="Vista previa de referencia">
+  <!-- Reference Preview Popover -->
+  <div class="cite-popover" id="citePopover" role="dialog" aria-label="Referencia citada">
     <div class="cite-popover-header">
-      <span class="cite-popover-title">Referencia citada</span>
+      <span class="cite-popover-title">Referencia</span>
       <button type="button" class="popover-close" id="closePopover" aria-label="Cerrar">×</button>
     </div>
     <div id="citePopoverBody"></div>
   </div>
 
-  <!-- Cite Article Modal -->
+  <!-- Cite Modal -->
   <div class="modal-backdrop" id="citeModal" role="dialog" aria-modal="true" aria-labelledby="citeModalTitle">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="citeModalTitle">Citar este artículo</h3>
         <button type="button" class="popover-close" data-close-modal="citeModal" aria-label="Cerrar">×</button>
       </div>
-      <p style="margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">Formato APA (7.ª edición)</p>
+      <p class="cite-label">APA (7.ª edición)</p>
       <div class="cite-block" id="apaCitation">Alarcón–Ramírez, A., Daryanani–Sadarangani, N., Escudero–Castañeda, M., y Perea–Santaella, I. (2027). Desarrollo embrionario de Mus musculus: de la gametogénesis a la gastrulación. Developmental Nature.</div>
-      <button type="button" class="icon-btn primary" data-copy-target="apaCitation" style="margin-bottom: 1.2rem;">Copiar cita APA</button>
+      <button type="button" class="btn-outline" data-copy-target="apaCitation">Copiar cita APA</button>
 
-      <p style="margin: 0 0 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">Formato BibTeX</p>
+      <p class="cite-label">BibTeX</p>
       <div class="cite-block mono" id="bibtexCitation">@article{alarcon2027musmusculus,
   title   = {Desarrollo embrionario de Mus musculus: de la gametog{\'e}nesis a la gastrulaci{\'o}n},
   author  = {Alarc{\'o}n-Ram{\'i}rez, Alberto and Daryanani-Sadarangani, Nimarta and Escudero-Casta{\~n}eda, Mar{\'i}a and Perea-Santaella, Ian},
@@ -826,12 +770,12 @@
   year    = {2027},
   month   = {jan}
 }</div>
-      <button type="button" class="icon-btn" data-copy-target="bibtexCitation">Copiar BibTeX</button>
+      <button type="button" class="btn-outline" data-copy-target="bibtexCitation" style="margin-bottom: 0;">Copiar BibTeX</button>
     </div>
   </div>
 
-  <!-- Figure Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visor de figura ampliada">
+  <!-- Figure Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visor de figura">
     <div class="modal-card lightbox-card">
       <div class="modal-header">
         <h3 id="lightboxTitle">Figura</h3>
