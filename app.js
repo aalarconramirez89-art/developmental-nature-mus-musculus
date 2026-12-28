@@ -247,11 +247,11 @@
 
   function openLightbox(figId) {
     const fig = document.getElementById(figId);
-    const svg = fig?.querySelector('svg');
+    const media = fig?.querySelector('.figure-canvas img, .figure-canvas svg');
     const caption = fig?.querySelector('figcaption');
-    if (!svg) return;
+    if (!media) return;
     lightboxTitle.textContent = figId === 'figura-1' ? 'Figura 1' : 'Figura 2';
-    lightboxStage.innerHTML = svg.outerHTML;
+    lightboxStage.innerHTML = media.outerHTML;
     lightboxCaption.innerHTML = caption ? caption.innerHTML : '';
     lightboxModal.classList.add('open');
   }
