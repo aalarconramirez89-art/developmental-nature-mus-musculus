@@ -220,7 +220,20 @@ a:hover {
 .author-sup {
   font-size: 0.72rem;
   color: var(--ink-secondary);
-  margin-left: 1px;
+  margin-left: 2px;
+}
+
+.author-orcid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.orcid-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: -2px;
 }
 
 .article-journal-line {
